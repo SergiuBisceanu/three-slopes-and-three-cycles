@@ -24,11 +24,11 @@
 \hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
 \begin{document}
 \begin{abstract}
-Fear and Wanless conjectured that $\F_q$ admits orthogonal
-orthomorphisms of least indices $1$ and $d$ for every divisor $d$ of
-$q-1$, with just ten exceptional pairs $(q,d)$. We prove their conjecture. For every prime
-$p\ge13$, blocks of lengths four and five give an orthomorphism of
-least index $(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
+For $d\mid q-1$, the field $\F_q$ admits orthogonal orthomorphisms of
+least indices $1$ and $d$ outside the ten exceptional pairs $(q,d)$
+of Fear and Wanless, as they conjectured. For every prime $p\ge13$,
+blocks of lengths four and five give an orthomorphism of least index
+$(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
 \end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -36,36 +36,34 @@ least index $(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
 \widowpenalty=10000
 \clubpenalty=10000
 
-An \emph{orthomorphism} of $F=\F_q$ is a permutation $\theta$ for
-which $\theta-\id$ is also a permutation. Two orthomorphisms are
-\emph{orthogonal} if their difference permutes $F$. Write $L_b(x)=bx$.
-This is an orthomorphism exactly when $b\ne0,1$.
-For $\theta(0)=0$, the largest subgroup on whose cosets $\theta(x)/x$ is
-constant is
+A permutation $\theta$ of $F=\F_q$ is an \emph{orthomorphism} if
+$\theta-\id$ permutes $F$. Two orthomorphisms are \emph{orthogonal} if
+their difference permutes $F$. For $\theta(0)=0$, the largest subgroup
+on whose cosets the slope $\theta(x)/x$ is constant is
 \[
  \Stab(\theta)=\{w\in F^\times:\theta(wx)=w\theta(x)\text{ for all }x\in F\}.
 \]
-Its index in $F^\times$ is the \emph{least cyclotomic index} of $\theta$.
+Its index is the \emph{least cyclotomic index} of $\theta$. Index one
+gives the scalar orthomorphisms $L_b(x)=bx$, $b\ne0,1$.
 
 \principalresult
 \begin{theorem}\label{main}
-Let $q$ be a prime power and $d$ a positive divisor of $q-1$. There
-exists an orthomorphism of $\F_q$ of least
-cyclotomic index $d$ orthogonal to a scalar orthomorphism if and only if
-$(q,d)$ is absent from the list
+Let $q$ be a prime power and $d$ a positive divisor of $q-1$. There is an
+orthomorphism of $\F_q$ of least index $d$ orthogonal to a scalar
+orthomorphism exactly when $(q,d)$ lies outside the list
 \[
  (2,1),(3,1),(3,2),(4,3),(5,2),(5,4),(7,2),(7,3),(7,6),(13,4).
 \]
 \end{theorem}
 
-Motivated by a question of Evans \cite[Problem~27]{Evans}, Fear and
-Wanless proved all ten exclusions for a scalar partner and left two families
-undecided, both with $d>50$, namely $q=3d+1$ and $q=2d+1\equiv3\pmod4$. They
-conjectured that the list is complete \cite[following Theorem~11]{FW}.
+Fear and Wanless, pursuing a question of Evans \cite[Problem~27]{Evans},
+proved the ten exclusions and conjectured that these were all. Their
+Theorem~11 left two families open for $d>50$, namely $q=3d+1$ and
+$q=2d+1\equiv3\pmod4$ \cite{FW}.
 
 For $q=2d+1$ we need the symmetry group $\{1,-1\}$. Cavenagh and
 Wanless used blocks for transversals of cyclic addition tables \cite{CW}.
-We seek a graph $y=u(x)$ on which $x,\ x+y,\ x+2y,\ x+3y$ each take every value once.
+Here $x+y,x+2y,x+3y$ must each take every value once on the graph $y=u(x)$.
 
 \section{Four projections from two blocks}
 \begin{lemma}\label{blocks}
@@ -74,10 +72,9 @@ symmetry group $\{1,-1\}$ orthogonal to $L_{4/3}$.
 \end{lemma}
 \begin{proof}
 Write $p=5b+4a$, taking $b=1$ if $p\equiv1\pmod4$ and $b=3$ otherwise.
-Starting at zero, take $b$ consecutive blocks of length five and then
-$a$ of length four. At offset $i$ in a block give $x$ the displacement
-$u$ listed below. The last two columns use coordinates relative to the
-start of the block.
+Starting at zero, divide $\F_p$ in cyclic order into $b$ blocks of length
+five followed by $a$ of length four. In a block of length $m$ use the
+following displacements $u$, with offsets $i=0,\ldots,m-1$.
 \[
 \begin{array}{c|c|c|c}
  m & u(i) & i+2u(i) & i+3u(i)\\ \hline
@@ -85,18 +82,17 @@ start of the block.
  5 &(0,1,2,-2,-1)&(0,3,6,-1,2)&(0,4,8,-3,1)
 \end{array}
 \]
-The map $x\mapsto x+u(x)$ permutes each block. Now read either of the
-last two columns, taking $c=1$ for $j=2$ and $c=3$ for $j=3$.
-The image of $[v,w)$ under $x\mapsto x+ju(x)$ loses $v+c,w-c$ and
-gains $v-c,w+c$. At the common end $w$ of two blocks, the left block
-loses $w-c$ and gains $w+c$, and the right block does the reverse.
-This cancellation holds also at zero, where the last block meets the first.
-Thus all three maps permute $\F_p$.
+The map $x\mapsto x+u(x)$ permutes each block. For $x\mapsto x+ju(x)$,
+take $c=1$ when $j=2$ and $c=3$ when $j=3$. The table shows that a block
+$[v,w)$ exchanges $v+c$ for $v-c$ and $w-c$ for $w+c$. At every boundary
+$w$ the two adjacent blocks make opposite exchanges, including where the
+last block meets the first at zero. Thus $x\mapsto x+ju(x)$ permutes $\F_p$ for $j=1,2,3$.
 
-The reflection $x\mapsto5b-x$ reverses both runs of blocks. At each
-boundary $u=0$, and at interior offsets $i$ and $m-i$ the values are
-opposite. Hence $g(x)=u(x+5b/2)$ is odd. Translating the origin to
-$5b/2$ conjugates the three permutations to $x\mapsto x+jg(x)$. Now $\theta(x)=2(x+g(x))$ permutes the field, as do
+The reflection $x\mapsto5b-x$ reverses each run of blocks. At the
+boundaries $u=0$, and the interior offsets $i$ and $m-i$ have opposite
+displacements. Moving the origin to $5b/2$ therefore gives an odd
+function $g(x)=u(x+5b/2)$ and conjugates the three permutations to
+$x\mapsto x+jg(x)$. Now $\theta(x)=2(x+g(x))$ permutes the field, as do
 $\theta(x)-x=x+2g(x)$ and $\theta(x)-4x/3=\tfrac23(x+3g(x))$.
 If $w$ is a symmetry of $\theta$, then $g(wx)=wg(x)$, so $w$ preserves
 $g(\F_p)=\{0,\pm1,\pm2\}$. Both $w$ and $2w$ must lie in
@@ -106,50 +102,51 @@ oddness gives both.
 
 \newpage
 \section{Prescribing the multiplicative symmetries}
-Next we change $z\mapsto bz$ on a few translates of a multiplicative
-subgroup. The model is the switch on
-pairs $\{x,-x\}$ in Fear and Wanless's Lemma~7.
+Fear and Wanless's Lemma~7 switches slopes on pairs $\{x,-x\}$.
+Here we change the slope on translates of a multiplicative subgroup $H$.
+The centres of the translates will determine the symmetries.
 \begin{proposition}\label{switch}
 Let $H,T\subset F^\times$ be subgroups of orders $k\ge4$ and $r$.
 If $q>1+k+(r-1)k^2$, some orthomorphism of $F$ has symmetry group
 $T$ and is orthogonal to at least $k-3$ distinct scalar orthomorphisms.
 \end{proposition}
 \begin{proof}
-We need two slopes $a,b$ for which both $aH=bH$ and
+To switch from slope $b$ to slope $a$ we need $aH=bH$ and
 $(a-1)H=(b-1)H$. Choose distinct $u,v\in H\setminus\{1\}$ and solve
-$a=ub$, $a-1=v(b-1)$, giving $b=(1-v)/(u-v)$. More generally, putting
-$s=(a-eb)/(1-e)$ gives $(a-s)/(b-s)=e$. As $e$ runs through
-$H\setminus\{1\}$ we get $k-1$ distinct $s$, including $0$ and $1$.
+$a=ub$, $a-1=v(b-1)$, giving $b=(1-v)/(u-v)$. For each
+$e\in H\setminus\{1\}$ the equation $a-s=e(b-s)$ has a unique solution
+$s=(a-eb)/(1-e)$. These $k-1$ slopes are distinct since $a\ne b$,
+and $e=u,v$ give $s=0,1$.
 
-Choose $h\ne0$ so that the sets $S_t=t(h+H)$, $t\in T$, are disjoint
-and avoid zero. The $k$ values in $-H$ are forbidden. Each equation
-$h+x=w(h+y)$ with $x,y\in H$, $w\in T\setminus\{1\}$ excludes at most one
-value, so the bound on $q$ suffices. Put
+Choose $h\notin\{0\}\cup(-H)$ so that the sets $S_t=t(h+H)$,
+$t\in T$, are disjoint. A collision gives $h+x=w(h+y)$ with
+$x,y\in H$ and $w\in T\setminus\{1\}$. Each such triple rules out one
+$h$, so the bound on $q$ suffices. Put
 \[
  \theta(t(h+x))=bth+atx\quad(t\in T,\ x\in H),\qquad
  \theta(z)=bz\quad\bigl(z\notin\textstyle\bigcup_t S_t\bigr).
 \]
 For each $s$ above, $\theta-L_s$ maps $S_t$ bijectively onto
 $(b-s)th+(a-s)tH=(b-s)S_t$ and equals $L_{b-s}$ elsewhere.
-The choices $s=0,1$ make $\theta$ an orthomorphism. Each of the other
-$k-3$ gives a scalar partner. Multiplication by $T$ respects the formula
-for $\theta$. Conversely, a symmetry must preserve the support of
-$\theta-L_b$, which is exactly $\bigcup_t S_t$. For $z=t(h+x)$ in that support, the
-formula recovers the translate, since
+The choices $s=0,1$ give an orthomorphism, and each of the other $k-3$
+gives a partner. Every $t\in T$ is a symmetry. For the converse, a
+symmetry preserves the support $\bigcup_t S_t$ of $\theta-L_b$.
+Each $z=t(h+x)$ in the support determines the centre $th$ of its piece, since
 \[
  z-\frac{\theta(z)-bz}{a-b}=th.
 \]
-A symmetry therefore preserves $hT$, so it belongs to $T$.
+Multiplication by a symmetry thus preserves the set $hT$ of centres.
+Since $h\ne0$, the symmetry belongs to $T$.
 \end{proof}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{main}]
-A proper subfield gives a second choice of map. If $q=s^n$ with $s>2$ a
-prime power and $n\ge2$, let $B=(F^\times)^{s-1}$. This is a proper
-subgroup of order at least $s+1$. Choose $a\notin B$ in $F^\times$
-and $c\in B\setminus\{1\}$. Then $x\mapsto ax^s$ is orthogonal to
-$L_c$ and is an orthomorphism. For $t=1,c$, the $\F_s$-linear map
-$ax^s-tx$ has trivial kernel since $t/a\notin B$. A nonzero $w$ is a
-symmetry of $x\mapsto ax^s$ exactly when $w^s=w$, giving $\F_s^\times$.
+Over an extension $q=s^n$ with $s>2$ and $n\ge2$ we can use Frobenius.
+Here $s$ is a prime power and $B=(F^\times)^{s-1}$ is a proper subgroup
+of order $1+s+\cdots+s^{n-1}$. Take $a\in F^\times\setminus B$ and
+$c\in B\setminus\{1\}$. The permutation $x\mapsto ax^s$ has symmetry
+group $\F_s^\times$, since $w^s=w$ exactly on $\F_s$. For $t=1,c$
+the $\F_s$-linear map $x\mapsto ax^s-tx$ has trivial kernel since
+$t/a\notin B$. Thus $x\mapsto ax^s$ is an orthomorphism with partner $L_c$.
 
 Suppose first that $q=3d+1$, $d>50$. For odd $q$, take $k=6,r=3$
 in Proposition~\ref{switch}, whose bound is $q>79$. For even
@@ -164,10 +161,10 @@ $s=3$ in the subfield construction. In each case the symmetry group
 has order two, as required.
 \end{proof}
 
-One detail about $d=q-1$ in \cite[Theorem~11]{FW} deserves mention.
-The index-two map used there requires odd $q$. For even $q\ge8$,
-Evans's map in \cite[(6)]{FW} already has the required least index.
-With $a\ne0,1$, $H=\{0,1,a,a+1\}$ and $c\notin H$, it satisfies
+For $d=q-1$ the index-two map in the proof of \cite[Theorem~11]{FW}
+requires odd $q$. For even $q\ge8$, Evans's map \cite[(6)]{FW} already
+has least index $q-1$. With $a\ne0,1$, $H=\{0,1,a,a+1\}$ and
+$c\notin H$, it satisfies
 $\theta(x)-a^2x=a(a+1)(x+\mathbf1_{H+c}(x))$.
 Addition by $1$ preserves $H+c$, so $L_{a^2}$ is a partner.
 A \href{https://github.com/SergiuBisceanu/three-slopes-and-three-cycles/blob/main/FearWanless/Classification.lean}{Lean proof}

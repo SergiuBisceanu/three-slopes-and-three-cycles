@@ -28,10 +28,10 @@
 \hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
 \begin{document}
 \begin{abstract}
-Let $2$ generate $\F_p^\times$ and let $f$ be a permutation of $\F_p^\times$
-satisfying $f(2x)=f(x)+f(f(x))$. If $f(x)/x$ takes three values, its fibres
-are the three cosets of the cubes. There are at most nine such permutations,
-and the bound is attained.
+Suppose $2$ generates $\F_p^\times$ and $f$ is a permutation of this
+group satisfying $f(2x)=f(x)+f(f(x))$. If $f(x)/x$ takes three values,
+its fibres are the three cosets of the cubes. There are at most nine
+three-slope solutions for a given $p$, and exactly nine for $p=33\,297\,109$.
 \end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -46,11 +46,11 @@ $109(1+109)=2\cdot85$ and $85(1+85)=2\cdot109$ in $\F_{197}$, we get
 \begin{equation}\label{FE}
                  f(2x)=f(x)+f(f(x)).
 \end{equation}
-Here $-1$ is a square, so $f$ is odd. Also $2^{98}=-1$ and
-$2^{28}=104$, so $2$ generates $\F_{197}^\times$. This was the
-counterexample \cite{Bisceanu} to Singh's question whether the identity
-is the only odd permutation satisfying \eqref{FE} when $2$ is a primitive
-root \cite{Singh}.
+Since $-1$ is a square, $x$ and $-x$ get the same multiplier and $f$
+is odd. The powers $2^{98}=-1$ and $2^{28}=104$ show that $2$ is a
+primitive root. Singh had asked whether the identity was the only odd
+permutation in this setting \cite{Singh}. The example at $197$ gave
+a negative answer \cite{Bisceanu}.
 
 Call $s(x)=f(x)/x$ the \emph{slope} at $x$. Singh showed that with
 two slopes, doubling must interchange the two fibres \cite{Three}.
@@ -71,22 +71,23 @@ $2^iH$ to $2^{i-1}H$ for every $i$. In particular $f$ is odd.
 The number of such maps is one of $0,3,6,9$.
 \end{theorem}
 
-The first prime admitting one is $6469$. The slopes on $H,2H,4H$ are
-$441,3859,5400$ and all three belong to $4H$. At $p=33\,297\,109$ all
-nine maps occur. Theorem~\ref{list} gives the test at every prime for which $2$ is a
-primitive root. If $2$ generates only a subgroup, the same three slopes
-can occur on several cosets, with a separate choice of starting slope on each.
-Corollary~\ref{manymaps} shows that the mean number of odd three-slope
-solutions over all primes tends to infinity.
+Among primes with primitive root $2$, the first three-slope example
+occurs at $6469$. Its slopes on $H,2H,4H$ are $441,3859,5400$, all in
+$4H$. At any such prime, Theorem~\ref{list} reduces the search to a
+cubic and a sextic. If $2$ generates a proper subgroup,
+several cosets can carry the same three slopes, with a separate choice
+of starting slope on each. In fact the mean number of odd three-slope
+solutions over all primes tends to infinity (Corollary~\ref{manymaps}).
 
 
-Singh also asked whether one could replace his six systems, one for
-each permutation of the three indices, by equations in the elementary
-symmetric polynomials and still get the same radical ideal \cite{MSE}.
-Try $(1,0,0)$ in odd characteristic. The symmetric equations vanish
-there, while on any of the six original branches one zero forces the next
-coordinate to be zero. Theorem~\ref{boundary} shows that all the extra
-points lie on the three coordinate axes. Over $\overline{\Q}$ the original union has seventeen points. At
+Each of the six permutations of the three cosets gives a system of
+equations for the slopes. Singh asked whether equating the elementary
+symmetric polynomials gives the same radical ideal as taking the union
+of these six systems \cite{MSE}. Try $(1,0,0)$ in odd characteristic.
+The symmetric equations vanish there, while in each original system one
+zero forces the next coordinate to vanish. The extra points make up the
+three coordinate axes with the origin removed (Theorem~\ref{boundary}).
+Over $\overline{\Q}$ the original union has seventeen points. At
 $(1,1,1)$ its reduced ideal, the symmetric ideal and the product of the six
 branch ideals have local colengths $1,6,56$, respectively.
 
@@ -101,22 +102,22 @@ put $S=s(X)$. To each $x\in X$ attach the triple
 \[
              (u,v,w)=(s(x),s(2x),s(f(x))).
 \]
-Draw an edge $u\to v$ with label $w$ and count how many inputs give
-that edge. Dividing \eqref{FE} by $f(x)$ gives
+Draw the edge $u\to v$ and give it the label $w$. Dividing \eqref{FE}
+by $f(x)$ gives
 \begin{equation}\label{ratio}
                          \frac vu=h(w),\qquad h(w)=\frac{1+w}{2}.
 \end{equation}
-Thus the ordered pair determines its label. A loop would give
-$w=1$, which does not occur on $X$. Give each edge its count as a
-weight. If $N_u$ inputs have slope $u$, then
+Thus the edge determines its label, and a loop would have label $1$,
+which does not occur on $X$. Write $m_{uv}$ for the number of inputs
+giving $u\to v$, and $N_u$ for the number with slope $u$. We can count
+this fibre three ways, since $x$, $2x$ and $f(x)$ each run through $X$.
 \begin{equation}\label{balance}
-  \sum_{\text{source }u}\!\!\mathrm{weight}
-  =\sum_{\text{target }u}\!\!\mathrm{weight}
-  =\sum_{\text{label }u}\!\!\mathrm{weight}=N_u .
+ \sum_{v\in S}m_{uv}
+  =\sum_{v\in S}m_{vu}
+  =\sum_{\substack{a,b\in S\\ b/a=h(u)}}m_{ab}=N_u.
 \end{equation}
-Indeed $x$, $2x$ and $f(x)$ each run through $X$. In particular the
-three lists have the same multiplicities as ordinary integers, even
-though the slopes belong to a field of positive characteristic.
+In particular the list of vertex counts and the list of label counts
+agree, including their multiplicities. These are equalities of integers.
 
 Suppose each ratio in $h(S)$ occurs on at most one ordered pair of slopes.
 Then there are at most $|S|$ edges. By \eqref{balance} each vertex has
@@ -125,9 +126,9 @@ Doubling therefore permutes the slopes. If doubling generates $G$ and $f\ne\id$,
 slopes follow a single cycle. Writing $k=|S|$, we have $k\mid q-1$ and
 the fibres are the cosets of $\langle 2^k\rangle$. More generally, for $f(gx)=\alpha f(x)+\beta f(f(x))$
 with $g$ a generator and $\beta\ne0$, the same counting argument works
-on the entire group if each allowed ratio $h(w)=(\alpha+\beta w)/g$
-occurs on at most one ordered pair of slopes, including pairs with equal
-entries. A unique successor then gives cosets of $\langle g^k\rangle$.
+on the entire group if each allowed ratio $(\alpha+\beta w)/g$
+occurs on at most one ordered pair of slopes, including equal pairs.
+With $k$ slopes the fibres are then the cosets of $\langle g^k\rangle$.
 
 
 \begin{lemma}[Three slopes]\label{balancelemma}
@@ -136,9 +137,10 @@ If $|s(X)|=3$, doubling acts on the three slopes by a single 3-cycle.
 \begin{proof}
 Suppose a slope has two successors. There are then at least four
 edges and only three ratios. Two edges with a common ratio
-cannot share their source or their target. On three vertices they
-either form a path through three distinct slopes, making the slope set
-a geometric progression, or exchange two slopes, which must be opposites.
+cannot share their source or their target. If they form a path
+through three vertices, the slopes are $a,at,at^2$, where $t$ is the
+common ratio. Otherwise they run in opposite directions between two
+vertices. Then $t^2=1$, and the absence of loops gives $t=-1$.
 
 \smallskip\noindent\emph{An opposite pair outside a geometric progression.}
 Write $S=\{a,-a,c\}$. The only repeated ratio is $-1$, whose label is
@@ -165,26 +167,28 @@ Since $C=-A$, two of these sum to zero. This forces $t=\pm2$ and
 $t^2=-1$, hence characteristic five. But then the three slopes sum
 to $-5=0$, whereas $A+B+C=B\ne0$.
 
-At order at least five the ratios $t,t^{-1},t^2,t^{-2}$ are distinct,
-and exactly three occur. Read the progression in either direction.
-There are two possibilities.
+If $t$ has order at least five, the four possible ratios are
+$t,t^{-1},t^2,t^{-2}$, and exactly one is missing. Reversing the
+progression exchanges $t$ and $t^{-1}$, so we can take the missing
+ratio to be $t^{-2}$ or $t^{-1}$.
 
-If $t,t^{-1},t^2$ occur, the step from $A$ to $C$ is the unique
-edge with ratio $t^2$, so its weight $w$ is positive. Give the forward
-steps $A\to B\to C$ weights $x,z$, allowing either to be zero.
-Balance at the two end vertices determines the reverse weights:
+\begin{samepage}
+If $t,t^{-1},t^2$ occur, only $A\to C$ has ratio $t^2$. Give it
+weight $m>0$, and give $A\to B$ and $B\to C$ weights $x,z\ge0$.
+Balance at $A$ and $C$ gives the reverse weights.
 \[
 \begin{tikzpicture}[>=stealth,baseline=-.7ex,font=\small]
 \node (a) at (0,0) {$A$}; \node (b) at (2.3,0) {$B$}; \node (c) at (4.6,0) {$C$};
 \draw[->] (a) to[bend left=21] node[above] {$x$} (b);
 \draw[->] (b) to[bend left=21] node[above] {$z$} (c);
-\draw[->] (b) to[bend left=21] node[below] {$x+w$} (a);
-\draw[->] (c) to[bend left=21] node[below] {$z+w$} (b);
-\draw[->] (a) to[bend left=45] node[above] {$w$} (c);
+\draw[->] (b) to[bend left=21] node[below] {$x+m$} (a);
+\draw[->] (c) to[bend left=21] node[below] {$z+m$} (b);
+\draw[->] (a) to[bend left=45] node[above] {$m$} (c);
 \end{tikzpicture}
 \]
-The label for $t^{-1}$ occurs $x+z+2w$ times. The largest vertex
-multiplicity is $x+z+w$. This contradicts \eqref{balance}.
+\end{samepage}
+The label for $t^{-1}$ occurs $x+z+2m$ times. The largest vertex
+multiplicity is $x+z+m$. This contradicts \eqref{balance}.
 
 If $t,t^2,t^{-2}$ occur, all four allowable edges must be used. Their
 weights on $AB,BC,AC,CA$ are $x,x,z,x+z$, respectively, with $x,z>0$.
@@ -198,8 +202,9 @@ $C=t^2 A$ and $C=tB$ gives, respectively,
              (t-1)(t+3)=0,\qquad (t-1)(2t^2+2t-1)=0.
 \]
 Thus $t=-3$ in characteristic $11$, and $(A,B,C)=(9,6,4)$.
-At an input $x$ of slope $4$ the only outgoing edge is $4\to9$ with
-label $9$. It gives $s(2x)=s(f(x))=s(4x)=9$, a loop.
+Now take $x$ of slope $4$. Its edge is $4\to9$ with label $9$, so
+$s(2x)=9$ and $s(f(x))=9$. But $f(x)=4x$. Doubling $2x$ would
+therefore give the loop $9\to9$.
 
 Each slope therefore has a unique successor. Every slope occurs as a
 successor, and a permutation of three slopes without a fixed point is a 3-cycle.
@@ -216,11 +221,11 @@ three, namely $H,2H,4H$. Finally $-1=(-1)^3\in H$, which proves oddness.
 Return to the two-piece example. If both slopes $a,b$ are squares, the
 equations reduce to $b=T(a)$ and $a=T(b)$, where $T(a)=a(1+a)/2$.
 For $a\ne b$, subtraction gives $a+b=-3$, and substitution gives
-$ab=6$. At $p=53$ the roots of $X^2+3X+6$ are $19,31$. They satisfy
-both scalar equations, but both multipliers exchange the pieces.
-At $p=197$ the roots $85,109$ preserve the pieces and give the desired
-map. In evaluating $f(f(x))$, we must use the slope on the coset
-containing $f(x)$.
+$ab=6$. At $p=53$ the roots of $X^2+3X+6$ are $19,31$, both
+nonsquares. Put $a=19$ on the squares and $b=31$ on the nonsquares.
+Already at $x=1$ we get $f(2)=2b=9$ and $f(1)+f(f(1))=a+ba=25$.
+At $197$ both roots are squares and the same calculation uses $a+a^2$.
+To evaluate a composition we need the coset containing $f(x)$.
 
 Take $G=\F_q^\times=\langle g\rangle$, $d\mid q-1$, $n=(q-1)/d$,
 $H=\langle g^d\rangle$, $C_i=g^iH$, and $\zeta=g^n$. Write $f(x)=a_i x$
@@ -305,23 +310,24 @@ For the forward shift $\sigma(i)=i+1$, equation \eqref{word} instead
 gives $1/a_{i+1}-1=2(1/a_i-1)$. Going round three times forces
 $7(1/a_i-1)=0$. The prime $7$ does not have primitive root $2$.
 
-For the backward shift, subtracting consecutive equations gives a
-Möbius transformation. To see it, replace $2$ in the scalar equations by
-a nonzero parameter $\lambda$ and write
+For the backward shift, keep the scalar $2$ as a nonzero parameter
+$\lambda$. The equations become
 \begin{equation}\label{back}
        \lambda b=a(1+c),\qquad \lambda c=b(1+a),\qquad \lambda a=c(1+b).
 \end{equation}
-Subtract the second from the first. Since $a,b,c$ are distinct, it follows that
+Subtracting the second from the first gives $(\lambda+a)(b-c)=a-b$.
+Put $y=(a-b)/(b-c)$. Since $c-a=-(1+y)(b-c)$, cycling $a,b,c$ sends
+$y$ to $r(y)=-1/(1+y)$. Thus
 \[
- y=\lambda+a=\frac{a-b}{b-c},\qquad
- \lambda+b=-\frac1{1+y},\qquad \lambda+c=-\frac{1+y}{y}.
+ (\lambda+a,\lambda+b,\lambda+c)
+   =\bigl(y,r(y),r^{\circ2}(y)\bigr)
+   =\left(y,-\frac1{1+y},-\frac{1+y}{y}\right).
 \]
-Indeed the three differences $a-b,b-c,c-a$ sum to zero. Cycling those
-differences acts on their ratio by $r(y)=-1/(1+y)$, which has order
-three. Conversely a shifted triple $y,r(y),r^{\circ2}(y)$ with distinct
-finite entries satisfies the subtracted equations. All three residuals
-in \eqref{back} are therefore equal. On multiplying the first residual
-$\lambda b-a(1+c)$ by $y(y+1)$ one obtains
+Conversely $y-r(y)=y\bigl(r(y)-r^{\circ2}(y)\bigr)$, and $r$ has
+order three. Hence any such triple of distinct finite entries satisfies
+the three subtracted equations. The residuals in \eqref{back} are equal,
+so it suffices to set the first one to zero. Multiplying
+$\lambda b-a(1+c)$ by $y(y+1)$ gives
 \[
  \lambda\big(y^3-u y^2-(u+3)y-1\big),\qquad u=2\lambda-1-1/\lambda .
 \]
@@ -337,11 +343,11 @@ For a distinct triple put $v=-a-3$. The quadratic gives $v^2-v+2=0$,
 hence $v^3=-v-2=a+1$. Now $a$ is a cube, so $b=a(a+1)/2$ lies in $4H$.
 But the image of $C_1$ must be $C_2$, which requires $b\in2H$.
 
-The two surviving rows are reversible by \eqref{word}. Evaluation at $1$
-recovers the initial coefficient, and the rows require different classes
-for that coefficient. Each triple has three distinct rotations, while
-the two polynomials have at most $6+3$ roots. This completes
-Theorems~\ref{main} and~\ref{list}.
+Each row of the table gives a solution by \eqref{word}, and $f(1)=a$
+recovers its initial root. The two rows are disjoint since they place $a$
+in different cosets. Every triple occurs with its three rotations, and
+there are at most six initial roots in the first row and three in the
+second. This proves Theorems~\ref{main} and~\ref{list}.
 \end{proof}
 
 \smallskip\noindent\emph{The cubic field.}
@@ -363,9 +369,8 @@ construction used for two-term dilogarithm identities in \cite{Rogers}.
 The conductor also gives a congruence test for splitting. The field is
 a degree-three subfield of $\Q(\zeta_{91})$. The subgroup
 fixing it has order $\varphi(91)/3=24$. It contains $-1$ because the
-field is totally real, and the class of $2$ because this prime splits. The order of $2$
-modulo $91$ is $\operatorname{lcm}(3,12)=12$, and $-1$ is not its power
-modulo $7$. Thus the subgroup is $\langle-1,2\rangle$. For $p\nmid 2\cdot91$
+field is totally real, and the class of $2$ because this prime splits. The order of $2$ modulo $91$ is $\operatorname{lcm}(3,12)=12$,
+and its powers modulo $7$ are $1,2,4$. Thus the subgroup is $\langle-1,2\rangle$. For $p\nmid 2\cdot91$
 the polynomial $P_3$ splits completely modulo $p$ precisely when
 $p\equiv\pm2^j\pmod{91}$ for some $j$. To obtain a solution of
 \eqref{FE} we still need all three roots in $4H$ (Section~\ref{density}).
@@ -476,11 +481,11 @@ and all nine solutions on those cosets has natural density
 $1/1\,062\,882$.
 \end{theorem}
 
-Let $K_3$ and $K_6$ denote the splitting fields over $\Q$ of $P_3$ and
-$P_6$. Write $\beta_1,\beta_2,\beta_3$ for the roots of $P_3(4X)$
-and $\alpha_1,\ldots,\alpha_6$ for those of $P_6$. The $\beta_j$ are
-the backward slopes divided by four. Thus a backward slope lies in $4H$ exactly when the corresponding
-$\beta_j$ is a cube in $\F_p^\times$ after reduction.
+Let $K_3,K_6$ be the splitting fields of $P_3,P_6$ over $\Q$. Write
+$\beta_1,\beta_2,\beta_3$ for the roots of $P_3(4X)$ and
+$\alpha_1,\ldots,\alpha_6$ for those of $P_6$. Dividing the backward
+slopes by four puts the membership tests for both rows of
+Theorem~\ref{list} in the same form. Each required root must reduce to a nonzero cube.
 
 \begin{proof}
 Put $B_3=K_3(\zeta_3)$ and $B=K_3K_6(\zeta_3)$, with $\zeta_3$ a
@@ -489,21 +494,23 @@ primitive cube root of unity. Define the two fields
  L_3=B_3(\sqrt[3]{\beta_j}:1\le j\le3),\qquad
  L=B(\sqrt[3]{\alpha_i},\sqrt[3]{\beta_j}:1\le i\le6,\ 1\le j\le3).
 \]
-All four fields are Galois over $\Q$. Away from the finitely many primes
-of ramification, denominators and repeated reduction, splitting completely
-in $L_3$ says that $p\equiv1\bmod3$ and all three $\beta_j$ reduce to
-cubes in $\F_p^\times$. Splitting completely in $L$ imposes the same
-condition on all six $\alpha_i$. Conversely these splitting tests give
-the triples of Theorem~\ref{list}, since $M$ and $T$ permute their
-respective roots in 3-cycles. Over either field $E=L_3,L$, adjoining
-$\sqrt[3]{2}$ has degree three. Indeed $p_0$ splits completely in $E$
-by the nine displayed coefficients, while $2$ is a noncube at $p_0$.
-Each defining polynomial has distinct nonzero roots at $p_0$ and its
-leading coefficient is a unit there, so this prime is unramified.
-The desired density is the difference between the two complete-splitting
-densities, or $2/(3[E:\Q])$, by Chebotarev \cite{Chebotarev}.
+All four fields are Galois over $\Q$. Discard primes of ramification,
+denominators and repeated reduction. A prime splits completely in $L_3$
+exactly when $p\equiv1\pmod3$ and all three $\beta_j$ reduce to cubes
+in $\F_p^\times$. Complete splitting in $L$ requires in addition that
+all six $\alpha_i$ reduce to cubes. Since $M$ and $T$ cycle their
+respective roots, these conditions give the full triples in the table.
 
-It remains to compute the degrees. The polynomial $P_3$ is Eisenstein at $7$,
+It remains to require that $2$ be a noncube modulo $p$. Take
+$E=L_3$ or $L$. Our example $p_0=33\,297\,109$ splits completely in
+$E$, while $2$ is a noncube modulo $p_0$. The defining polynomials have
+distinct nonzero roots there and their leading coefficients are units,
+so $p_0$ is unramified. It follows that $[E(\sqrt[3]{2}):E]=3$.
+Among the primes splitting completely in $E$ we must therefore remove
+those splitting completely in $E(\sqrt[3]{2})$. By Chebotarev
+\cite{Chebotarev} this leaves density $2/(3[E:\Q])$.
+
+To compute the degrees, start with the two splitting fields. The polynomial $P_3$ is Eisenstein at $7$,
 and its discriminant is $91^2$, so $K_3$ is cyclic of degree three.
 Also $P_3(X+1)$ is Eisenstein at $13$. The six roots of $P_6$ are two
 $T$-cycles, and every Galois automorphism commutes with $T$. Thus the
@@ -535,14 +542,18 @@ e&0&1&2&1&2&2&0&0&2
 \]
 A multiplicative relation modulo cubes gives an exponent vector
 orthogonal over $\F_3$ to this character row, and to all its Galois
-conjugates. The rotations of the last three columns already show that
-the $\beta_j$ alone are independent. Hence $[L_3:B_3]=3^3$ by Kummer
-theory. For the nine columns, rotate the second and third triples
-independently. In each of these blocks two entries agree and the third
-differs, forcing the relation exponents within each block to be equal.
-Exchange the first two blocks and the same holds for the first block.
-If their constant exponents are $u,v,w$, the original and exchanged
-rows give $2v+2w=2u+2w=0$ in $\F_3$. The resulting space has dimension at most one. Vieta supplies a relation since
+conjugates. For a relation among the $\beta_j$ alone, the rotations of $(0,0,2)$
+force all three exponents to vanish. Kummer theory gives $[L_3:B_3]=3^3$.
+
+Now take a relation among all nine roots. We can rotate each triple
+independently. For instance, replacing $(1,2,2)$ by $(2,1,2)$ in
+the second triple and subtracting the two equations shows that the
+first two exponents in that triple agree. Rotating once more shows
+that all three agree. The same argument applies to $(0,0,2)$, and
+exchanging the two $T$-cycles handles the first triple. Call the three
+constant exponents $u,v,w$. The character row and its exchange give
+$2v+2w=2u+2w=0$ in $\F_3$. This leaves at most one independent
+relation. Vieta supplies it, since
 \[
               \frac{\prod_i\alpha_i}{\prod_j\beta_j}
                        =\frac{112}{14/4^3}=8^3 .
@@ -633,13 +644,14 @@ already on every original branch.
 \end{theorem}
 \end{samepage}
 \begin{proof}
-Test a prime ideal of $R$ in the fraction field of its quotient. Where
-$t\ne0$, division by $t$ gives equality of monic polynomials with root
+Fix a prime ideal $\mathrm p$ of $R$ and work in the fraction field
+of $R/\mathrm p$. If $t\ne0$, the coefficients of \eqref{orbitpoly}
+vanish precisely when division by $t$ gives equal monic polynomials with root
 lists $(v_i)$ and $(x_i)$, now with $v_i=\lambda x_{i+1}/x_i-1$.
 Equality of the multisets is equivalent to $v_i=x_{\sigma(i)}$ for some
 $\sigma$, including when entries coincide.
 
-Where $t=0$, the second term of \eqref{orbitpoly} disappears. The first
+If $t=0$, the second term of \eqref{orbitpoly} disappears. The first
 product vanishes identically exactly when a factor is the zero
 polynomial. Its two coefficients give $x_i=x_{i+1}=0$. On an original
 branch, a single zero propagates all the way round the cycle. Taking
@@ -692,11 +704,11 @@ $1,6,56$, respectively. The algebra for $J$ has tangent dimension two.
 \begin{proof}
 Use coordinates $Y_i=x_i-1$ and let $(DY)_i=Y_{i+1}$. The Jacobian
 of the $\sigma$-branch is $2\mathrm{Id}+P_\sigma-2D$, where
-$(P_\sigma Y)_i=Y_{\sigma(i)}$. Its determinants for the identity,
-forward shift, backward shift, and any transposition are $19,7,13,11$,
-respectively. Thus every branch ideal generates the maximal ideal
-$\mathrm m$ in the local ring at $P$, by Nakayama's lemma. Their
-product is $\mathrm m^6$, of colength $\binom83$.
+$(P_\sigma Y)_i=Y_{\sigma(i)}$. Its determinant is $19$ for the identity,
+$7$ and $13$ for the forward and backward shifts, and $11$ for each
+transposition. In each case the linear terms span $\mathrm m/\mathrm m^2$ at $P$.
+By Nakayama's lemma each branch ideal is locally $\mathrm m$, and
+their product is $\mathrm m^6$, of colength $\binom83$.
 
 Write $e_j$ for the elementary symmetric polynomial of degree $j$.
 After translating the variable in the monic root polynomial, $J$ is
@@ -724,6 +736,8 @@ The balance identities still hold, but the proof of
 Lemma~\ref{balancelemma} no longer determines the next slope. If $2$ is
 a primitive root and $f$ has exactly four slopes, must their fibres be
 the four cosets of the fourth powers?
+
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{Singh} A. Singh, \emph{A functional equation on
 $\mathbf Z/p\mathbf Z$}, MathOverflow, 5 December 2025.
