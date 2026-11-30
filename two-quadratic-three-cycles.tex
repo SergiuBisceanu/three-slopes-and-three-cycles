@@ -1,0 +1,262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage[a4paper,hmargin=25mm,vmargin=21.5mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Two quadratic three-cycles over a finite field}}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.0}
+\renewcommand{\bibliofont}{\normalfont\small}
+\title{Two quadratic three-cycles over a finite field}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\input{folio-style.tex}
+\hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
+\begin{document}
+\begin{abstract}
+For an odd prime $p$, the third dynatomic polynomial of $x^2+c$
+splits completely for some $c\in\mathbb F_p$ exactly when $p\notin\{3,5,11,17\}$.
+Requiring six distinct roots excludes four further primes, $7,13,19,41$.
+We give the criterion over every finite field.
+\end{abstract}
+\maketitle
+\raggedbottom
+\pagestyle{folio}
+\widowpenalty=10000
+\clubpenalty=10000
+
+For $f_c(x)=x^2+c$ write
+$\Phi_{3,c}(x)=(f_c^3(x)-x)/(f_c(x)-x)$, where the superscript denotes
+iteration. Morton and Raianu bounded the number of parameters $c$ for
+which $\Phi_{3,c}$ has a root over $\mathbb F_p$, and asked after their
+Theorem~15 when it can split completely \cite{MR}. Over $\mathbb F_7$ the example $\Phi_{3,0}=(x-1)^6$ shows why multiplicity matters.
+
+The slope equation $f(2x)=f(x)+f(f(x))$ gives one route to this family.
+Writing $s(x)=f(x)/x$, a slope with $s(f(x))=s(x)$ has successor
+$s(2x)=T(s(x))$ with $T(t)=t(t+1)/2$. The change of variable
+$L(t)=t/2+1/4$ gives $L\circ T\circ L^{-1}(z)=z^2+3/16$ in odd
+characteristic. We allow $c$ to vary in the following theorem.
+
+\section{Complete splitting}
+\principalresult
+\begin{theorem}\label{split}
+For an odd prime $p$, some $c\in\mathbb F_p$ gives two distinct
+three-cycles in $\mathbb F_p$ if and only if
+\[
+             p\notin\{3,5,7,11,13,17,19,41\}.
+\]
+Some $\Phi_{3,c}$ is a product of six linear factors, with multiplicities
+allowed, if and only if $p\notin\{3,5,11,17\}$.
+For general odd prime powers $q$, the same criteria hold with $p$ replaced
+by $q$. The additional exceptions are $9,27$ for two distinct cycles
+and $9$ for splitting with multiplicities. In characteristic two, a root
+exists over $\mathbb F_{2^m}$ exactly when $3\mid m$ and
+$\operatorname{Tr}_{\mathbb F_{2^m}/\mathbb F_2}(c)=0$.
+In that case there are six distinct roots.
+\end{theorem}
+
+For odd $q$, write $k=\mathbb F_q$ and put
+\[
+ Z(s)=\frac{s^3+s^2-2s-1}{s(s+1)},\qquad
+ V_q=\{Z(s):s\in k\setminus\{0,-1\}\}.
+\]
+\begin{lemma}\label{test}
+For $c\in k$, the polynomial $\Phi_{3,c}$ splits completely over $k$ if and only if
+$-4c-7=z^2$ for some $z$ with $z,-z\in V_q$.
+The six roots are distinct precisely when, in addition,
+$z(z^2+z+7)(z^2-z+7)\ne0$.
+\end{lemma}
+
+\begin{proof}
+The cycle parameter $s=x^2+x+c$ identifies the roots of $\Phi_{3,c}$
+over an algebraic closure with the finite points above $c$ of
+\[
+             c=-\tfrac14(Z(s)^2+7),\qquad
+             x=\frac{s^3+2s^2+s+1}{2s(s+1)}.
+\]
+These are the inverse formulas of \cite[(3)--(6)]{MR}. None of $0,-1,\infty$
+lies above finite $c$. Clearing the equation $Z(s)=z$ gives
+$s^3-(z-1)s^2-(z+2)s-1=0$, the Shanks polynomial at parameter $z-1$.
+The degree-three map $Z$ is invariant under
+$\psi(s)=-(s+1)/s$ of order three, so its fibres are the orbits of $\psi$.
+A fibre with one rational point therefore splits. Its size is three except
+at a fixed point $s^2+s+1=0$. At such a point $Z(s)=1+3s$, and its branch
+values are the roots of $z^2+z+7$ (in characteristic three they coincide).
+This proves both criteria, since the two fibres coincide exactly when $z=0$.
+The action of $f_c$ on these roots is $s\mapsto\psi(s)$, so six distinct
+roots are exactly two three-cycles.
+\end{proof}
+
+When $q=p$, lifting $s$ to an integer gives a rational parameter and
+an exact three-cycle, since the fixed points of $\psi$ in characteristic zero are nonreal.
+
+\begin{proof}[Proof of Theorem~\ref{split}]
+Consider the curve $Z(s)=-Z(t)$ over the $z$-line, with $z=Z(s)$.
+In coordinates $(2s+1,2t+1)$ it is Morton's splitting curve
+\cite[Theorem~5]{Morton}. Over an algebraic closure the branch sets of
+the two cyclic cubic covers are the zero sets of $z^2+z+7$ and
+$z^2-z+7$. In characteristic three they are $\{1\}$ and $\{-1\}$.
+In characteristic seven they are $\{0,-1\}$ and $\{0,1\}$.
+In every other odd characteristic they are disjoint pairs. Thus the
+two function fields are distinct Galois extensions of prime degree
+and are linearly disjoint. Their fibre product is geometrically
+integral of degree nine over the $z$-line. Its equation has bidegree
+$(3,3)$ in $\mathbf P^1\times\mathbf P^1$, giving arithmetic genus
+$(3-1)(3-1)=4$. Its smooth projective normalization $D$ therefore
+has genus at most four.
+
+Remove the fibres over $0$, $\infty$ and the branch values. There
+are at most $9+9+4\cdot3=30$ geometric points to remove, since a point
+over a branch value has ramification index at least three. Each remaining
+$k$-point marks two distinct three-cycles. Conversely every parameter
+with two three-cycles gives two choices of sign for $z$ and nine
+ordered lifts for each sign. If $S(q)$ is the number of such parameters,
+the Hasse--Weil bound gives
+\[
+           |18S(q)-(q+1)|\le 8\sqrt q+30 .
+\]
+In particular $S(q)>0$ for $q\ge127$.
+
+For each smaller odd field the accompanying program checks the two-fibre
+test against direct division of the sextic by its linear factors, for
+every $c$. For prime $q$ only $7,13,19,41$ allow complete splitting
+solely with repetitions. Respective witnesses are $c=0,8,18,29$.
+The seven nonprime orders give the following counts.
+\[
+\begin{array}{c|rrrrrrr}
+q&9&25&27&49&81&121&125\\\hline
+\text{complete splitting}&0&2&2&3&6&8&9\\
+\text{six distinct roots}&0&2&0&2&6&8&8
+\end{array}
+\]
+Together with the prime-field calculation this gives the lists in
+Theorem~\ref{split} for odd $q$.
+
+In characteristic two, $(f_c^3(X)-X)'=-1$, so every root of
+$\Phi_{3,c}$ has exact period three. Over $\mathbb F_{2^m}$ one has
+$f_c^m(x)=x+\operatorname{Tr}(c)$, hence $f_c^{2m}=\mathrm{id}$. A
+three-cycle forces $3\mid m$, and then $f_c^m$ fixes its points, giving
+$\operatorname{Tr}(c)=0$. Conversely, trace zero means $c=u^2+u$.
+Translation by $u$ conjugates $f_c$ to squaring, and when $3\mid m$
+the six elements of $\mathbb F_8\setminus\mathbb F_2$ form two three-cycles.
+\end{proof}
+
+\smallskip\noindent\emph{Counting parameters with one or more roots.}
+For odd $q$, let $N(q)$ count the $c\in k$ for which $\Phi_{3,c}$ has a root in $k$.
+Let $\chi$ be the quadratic character of $k$ with $\chi(0)=0$. The map
+$Z$ identifies $V_q$ with the orbits of $\psi$ on $k\setminus\{0,-1\}$.
+Each nonidentity element fixes the $1+\chi(-3)$ roots of $s^2+s+1=0$.
+Burnside's lemma gives $|V_q|=(q+2\chi(-3))/3$. Two different values of
+$Z$ yield the same parameter exactly when they are negatives. Hence
+\[
+ N(q)=\frac{q+2\chi(-3)}3
+       -\frac{|V_q\cap(-V_q)|-\mathbf{1}_{\{0\in V_q\}}}2
+       =\frac{5q}{18}+O(\sqrt q).
+\]
+Indeed the second fraction counts $S(q)$ together with at most two
+additional unordered pairs $\{z,-z\}$ involving a branch value.
+In particular this gives the leading term for the one-root count
+of \cite[Theorem~15]{MR}.
+
+\section{Orbits in a cubic lattice}
+
+Let $r$ be the real root of $r^3=r+1$, and put $M=\Z+\Z r^2$.
+In Morton and Raianu's parametrization of rational quadratic three-cycles,
+one numerator is the norm $F(u,v)=u^3+2u^2v+uv^2+v^3=\operatorname N(u+vr^2)$.
+Multiplication by $r$ preserves the norm.
+\begin{theorem}\label{main}
+Suppose $\alpha=u+vr^2$ with $\gcd(u,v)=1$ and $|F(u,v)|>1$. Then
+\[
+                   \#\{j\in\Z:r^j\alpha\in M\}\leq2 .
+\]
+The bound is attained at norm five.
+\end{theorem}
+
+This is Morton and Raianu's Conjecture~3 \cite{MR}. Its extra restriction
+$uv(u+v)\ne0$ follows from the hypotheses, since a primitive pair on one
+of the three excluded lines has absolute norm one.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $\alpha=x+yr+zr^2$ let $U_j$ be the coefficient of $r$ in $r^j\alpha$.
+Since $r^{-1}=r^2-1$, this is an integral two-sided sequence. A zero
+is exactly a visit to $M$. Multiplication by $r$ sends
+$(x,y,z)$ to $(z,x+z,y)$, so
+\[
+ U_{j+3}=U_{j+1}+U_j,\qquad (U_0,U_1,U_2)=(y,x+z,y+z).
+\]
+The second formula has determinant $-1$. Thus the sequence determines
+$\alpha$, and shifting the sequence multiplies $\alpha$ by a power of $r$.
+Bravo, Bravo, and Luca \cite{BBL} proved that a nonzero sequence of this
+type with at least three zeros is a multiple of a shift of the sequence
+with initial values $(1,0,0)$. Those values correspond to
+$1+r-r^2=r^{-2}$. The multiplier is an integer because the sequence
+contains $1$ before scaling. As multiplication by $r$ is unimodular,
+a primitive $\alpha$ would then be a signed power of $r$, of absolute
+norm one. Finally, $1+r^2$ and $-3+2r^2$ are primitive of norm five, and
+$r^6(-3+2r^2)=1+r^2$.
+\end{proof}
+
+\section{How many cycles can contain a given numerator?}
+
+A $c$-triangle is the unordered triple of absolute numerators of the rational
+three-cycle of $z^2+c$. Let $C(a)$ count the distinct $c$-triangles containing the positive integer $a$.
+By \cite[Theorem~10]{MR}, $C(a)$ counts the pairs $(u,v)$ with $F(u,v)=a$,
+$\gcd(u,v)=1$, and $uv(u+v)\ne0$.
+
+\begin{corollary}\label{graph}
+For $a>1$ one has
+\[
+ C(a)\leq 2\prod_{p\mid a}\#\{t\in\mathbb F_p:t^3-t-1=0\}.
+\]
+Consequently, if three different $c$-triangles meet at $a$, then $23\mid a$
+or a prime dividing $a$ splits completely in $K=\Q(r)$.
+\end{corollary}
+
+\begin{proof}
+The squarefree discriminant $-23$ gives $\mathcal O_K=\Z[r]$.
+If a prime ideal $P$ over $p$ divides
+$\alpha=u+vr^2$ with $u,v$ coprime, then $p\nmid v$.
+In the residue field, $r^2=-u/v$ and $(r^2-1)r=1$.
+Thus $r$ reduces to a uniquely determined element of $\mathbb F_p$.
+Since $r$ generates $\mathcal O_K$, the prime is the kernel of evaluation
+at this root and has residue degree one. For each $p\mid a$ exactly one
+such prime divides $(\alpha)$, to exponent $v_p(a)$ by the ideal norm
+formula. This proves the product bound for the number of possible ideals.
+
+The units of $\mathcal O_K$ are $\{\pm r^j:j\in\Z\}$ \cite[Lemma~1]{MR}.
+Two generators of one ideal with the same positive norm differ by a power
+of $r$, so Theorem~\ref{main} allows at most two primitive generators in $M$.
+At unramified primes the cubic has zero, one, or three distinct roots, and
+the last case is complete splitting. This proves the assertion for $a>1$.
+For $a=1$, Morton and Raianu's Theorem~7(a) gives exactly two $c$-triangles.
+\end{proof}
+
+This gives Conjecture~2(iv) of \cite{MR} for $c$-triangles. The conjecture
+also concerns triangles formed by edges from three different maps.
+
+At $a=5$ the cubic has a single root modulo five. Both allowable
+representations in the proof of Theorem~\ref{main} occur. Hence the local
+bound is sharp as well.
+
+\begin{thebibliography}{9}
+\bibitem{BBL} E. F. Bravo, J. J. Bravo, and F. Luca,
+\href{https://doi.org/10.1007/s00574-022-00315-7}{On the multiplicities of Padovan-type sequences},
+\emph{Bull. Braz. Math. Soc. (N.S.)} 53 (2022), 1519--1549.
+\bibitem{Morton} P. Morton,
+\href{https://doi.org/10.4064/aa-62-4-343-372}{Arithmetic properties of periodic points of quadratic maps},
+\emph{Acta Arith.} 62 (1992), 343--372.
+\bibitem{MR} P. Morton and S. Raianu,
+\href{https://doi.org/10.1016/j.jnt.2022.01.005}{Arithmetic properties of $3$-cycles of quadratic maps over $\Q$},
+\emph{J. Number Theory} 240 (2022), 685--729.
+\href{https://arxiv.org/abs/2105.07435}{Authors' manuscript, arXiv:2105.07435v5}.
+\end{thebibliography}
+\end{document}

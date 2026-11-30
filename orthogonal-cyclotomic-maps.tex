@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage[a4paper,hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Orthogonal cyclotomic orthomorphisms of large least index}}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbf F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\bibliofont}{\normalfont\small}
+\title{Orthogonal cyclotomic orthomorphisms of large least index}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\input{folio-style.tex}
+\hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
+\begin{document}
+\begin{abstract}
+For $q=3d+1$ there exists an orthomorphism of $\F_q$ of least cyclotomic
+index $d$ orthogonal to a linear orthomorphism exactly when $q\notin\{7,13\}$.
+This settles one of the two families left by Fear and Wanless.
+In the other family the only possible further exceptions have
+$q=2d+1$ with both $d$ and $q$ prime.
+\end{abstract}
+\maketitle
+\pagestyle{folio}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+Let $F=\F_q$. An \emph{orthomorphism} is a map $\theta:F\to F$ for which
+both $\theta$ and $\theta-\id$ are permutations. Two orthomorphisms are
+\emph{orthogonal} if their difference is a permutation. Write
+$L_b(x)=bx$. A scalar map $L_b$ is an orthomorphism precisely when
+$b\notin\{0,1\}$. For a map fixing zero, the multiplicative symmetries form
+the subgroup
+\[
+  \Stab(\theta)=\{t\in F^\times:\theta(tx)=t\theta(x)\text{ for all }x\in F\}.
+\]
+The \emph{least cyclotomic index} is $[F^\times:\Stab(\theta)]$, since
+$\Stab(\theta)$ is the largest subgroup on all of whose cosets
+$\theta(x)/x$ is constant.
+
+Evans asked which types of orthomorphisms over prime fields can be orthogonal
+to a nonlinear cyclotomic orthomorphism of prescribed index
+\cite[Problem~27]{Evans}. In 2017 Fear and Wanless considered pairs of prescribed
+least indices over all finite fields. When one member is scalar, their
+Theorem~11 gives existence outside ten exceptions and two possible further
+families. They conjectured that the ten exceptions suffice and singled out
+both families in their concluding remarks \cite[Theorem~11 and \S5]{FW}.
+
+\principalresult
+\begin{theorem}\label{main}
+Let $d\mid(q-1)$. There is an orthomorphism of $\F_q$ of least cyclotomic
+index $d$ orthogonal to a scalar orthomorphism, except for the ten pairs
+\[
+  (2,1),(3,1),(3,2),(4,3),(5,2),(5,4),(7,2),(7,3),(7,6),(13,4)
+\]
+and possibly for $(q,d)=(2\ell+1,\ell)$ with $\ell>50$ and both $\ell$
+and $2\ell+1$ prime. In the family $q=3d+1$, the only exceptions are $(7,2)$ and $(13,4)$.
+\end{theorem}
+
+\section{Prescribing the multiplicative symmetries}
+Fear and Wanless modify a scalar orthomorphism on pairs $\{x,-x\}$ in
+their Lemma~7 and count the scalar partners of a near-linear orthomorphism
+in their Theorem~10 \cite{FW}. We use one local change that preserves
+several differences with scalar maps, and place copies in an orbit under
+a prescribed subgroup.
+
+\begin{proposition}\label{switch}
+Let $H,T\subset F^\times$ be subgroups of orders $k\ge4$ and $r$.
+If $q>1+k+(r-1)k^2$, then some orthomorphism of $F$ has symmetry group
+exactly $T$ and is orthogonal to at least $k-3$ distinct scalar orthomorphisms.
+\end{proposition}
+
+\begin{proof}
+Choose distinct $u,v\in H\setminus\{1\}$ and set
+\[
+   b=\frac{1-v}{u-v},\qquad a=ub.
+\]
+Then $a/b=u$ and $(a-1)/(b-1)=v$. In particular $a,b$ are distinct and
+both avoid $0,1$. For $e\in H\setminus\{1\}$ define
+\[
+  s_e=\frac{a-eb}{1-e}.
+\]
+The $k-1$ values $s_e$ are distinct since $a\ne b$, and none equals
+$a$ or $b$. They include $s_u=0$ and $s_v=1$. Each satisfies
+$(a-s_e)H=(b-s_e)H$.
+
+Choose $h\in F^\times$ so that the sets $S_t=t(h+H)$, $t\in T$, are
+pairwise disjoint and avoid zero. We must exclude $0$ and the $k$ elements
+of $-H$. An intersection of distinct copies implies $h+x=w(h+y)$
+for some $x,y\in H$ and $w\in T\setminus\{1\}$. Each triple excludes
+at most one $h$, so the hypothesis guarantees a choice. Put
+\begin{equation}\label{map}
+ \theta(z)=
+ \begin{cases}
+  bth+atx,& z=t(h+x),\quad t\in T,\ x\in H,\\
+  bz,& z\notin\bigcup_{t\in T}S_t .
+ \end{cases}
+\end{equation}
+For $s=s_e$ the image of $S_t$ under $\theta-L_s$ is
+\[
+  (b-s)th+(a-s)tH=(b-s)t(h+H)=(b-s)S_t.
+\]
+Each restriction is injective, and outside the copies $\theta-L_s$ equals
+$L_{b-s}$. Thus every $\theta-L_s$ is a permutation. The values $s=0,1$
+give the orthomorphism property, and the other $k-3$ give its scalar partners.
+
+Multiplication by $T$ permutes the copies equivariantly in \eqref{map}.
+Conversely a symmetry $w$ of $\theta$ preserves the support of $\theta-L_b$,
+which is exactly their union because $(a-b)tx\ne0$. On that support form
+\[
+   z-\frac{\theta(z)-bz}{a-b}=th\qquad (z\in S_t).
+\]
+This expression commutes with multiplication by $w$, so $w$ preserves
+its image $hT$. As $h\ne0$, this implies $w\in T$.
+\end{proof}
+
+\begin{lemma}\label{subfield}
+If $q=s^n$ for a prime power $s>2$ and $n\ge2$, then an orthomorphism of
+$\F_q$ of least index $(q-1)/(s-1)$ is orthogonal to a scalar orthomorphism.
+\end{lemma}
+
+\begin{proof}
+The subgroup $B=(F^\times)^{s-1}$ has index $s-1$ and order at least
+$s+1$. Choose $a\in F^\times\setminus B$ and $c\in B\setminus\{1\}$.
+Set $\theta(x)=ax^s$. For $t=1,c$ the $\F_s$-linear map
+$\theta-L_t$ has trivial kernel, since a nonzero root would give
+$t=ax^{s-1}\in aB$. Both differences are therefore bijections, as is
+$\theta$ by Frobenius. Its multiplicative symmetries are exactly the
+solutions of $w^{s-1}=1$, namely $\F_s^\times$.
+\end{proof}
+
+\section{Proof of the theorem}
+By \cite[Theorem~11]{FW} it suffices to treat $d>50$ with either $q=3d+1$ or
+$q=2d+1\equiv3\pmod4$.
+
+Suppose $q=3d+1$. For odd $q$ we have $6\mid q-1$. Apply
+Proposition~\ref{switch} with $k=6$ and $r=3$ since $q>79$.
+The resulting index is $(q-1)/3=d$. For even $q=2^m$, divisibility by
+$3$ forces $m$ even. Write $q=4^n$ and use Lemma~\ref{subfield} with
+$s=4$.
+
+Now suppose $q=2d+1\equiv3\pmod4$, so $d$ is odd. If $d$ is composite,
+let $\ell$ be its smallest prime divisor. For $\ell=3$ choose $k=6$,
+$r=2$ in Proposition~\ref{switch}, for which $q>43$ suffices. For
+$\ell\ge5$ use $k=\ell$, $r=2$. In this case $d\ge\ell^2$, so
+$q\ge 2\ell^2+1>1+\ell+\ell^2$. Either way the resulting index is
+$(q-1)/2=d$.
+
+It remains to consider prime $d$. If $q=p^m$ is a proper prime power,
+$q\equiv3\pmod4$ forces $m\ge3$ odd, and
+\[
+ d=\frac{p-1}{2}(1+p+\cdots+p^{m-1}).
+\]
+Primality of $d$ forces $p=3$. Lemma~\ref{subfield} with $s=3$ gives the
+required index. For prime $q$ the possibilities left are precisely those
+in Theorem~\ref{main}. \hfill$\blacksquare$
+
+\medskip
+For a concrete example take $q=157$. Let $H$ have order $6$,
+$T=\{1,12,144\}$ and $h=2$. The element $b=12$ has order three and
+$a=b^2=144$. The ratios $a/b$, $(a-1)/(b-1)$ and $(a+1)/(b+1)$ are
+$12,13,144\in H$, respectively. Here
+$H=\{1,12,13,144,145,156\}$. The three sets $t(2+H)$ are disjoint,
+avoid zero, and account for exactly $18$ modified inputs. Formula
+\eqref{map} gives an orthomorphism of least index $52$ orthogonal to
+$x\mapsto-x$.
+
+\begin{thebibliography}{9}
+\bibitem{Evans} A.~B. Evans,
+\emph{Orthomorphism graphs of groups}, Lecture Notes in Mathematics
+\textbf{1535}, Springer, Berlin, 1992.
+\bibitem{FW} D.~Fear and I.~M. Wanless,
+\href{https://doi.org/10.1007/s10801-017-0740-z}{Existence results for
+cyclotomic orthomorphisms}, J. Algebraic Combin. \textbf{46} (2017), 1--14.
+\href{https://arxiv.org/abs/2101.00859}{arXiv:2101.00859}.
+\end{thebibliography}
+\end{document}
