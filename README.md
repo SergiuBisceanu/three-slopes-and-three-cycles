@@ -16,7 +16,18 @@ For an odd prime $p$, the third dynatomic polynomial of $x^2+c$ splits completel
 
 Fear and Wanless conjectured that $\mathbb F_q$ admits orthogonal orthomorphisms of least indices $1$ and $d$ for every divisor $d$ of $q-1$, with just ten exceptional pairs $(q,d)$. We prove their conjecture. For every prime $p\ge13$, blocks of lengths four and five give an orthomorphism of least index $(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
 
-[Paper](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex)
+[Paper](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex) · [Lean theorem](FearWanless/Classification.lean)
+
+The Lean proof gives both directions of Theorem 1 over an arbitrary finite field. It includes the ten exclusions, both families left open in 2017, and the prescribed partner $x\mapsto 4x/3$ for primes $p\ge13$. The formalization also identifies the stabilizer index with Fear and Wanless's least cyclotomic index. [Exclusions](FearWanless/Exceptions.lean) · [Remaining families](FearWanless/Residual.lean) · [Prime construction](FearWanless/Prime.lean) · [Coset criterion](FearWanless/Cyclotomy.lean)
+
+With Lean and Mathlib pinned at 4.24.0, run the following from the repository root.
+
+```sh
+lake exe cache get
+lake build
+```
+
+The build reports the axioms of the classification and checks every public declaration in the project against the same three standard Lean axioms.
 
 The Bourbaki bend (☡) in the margin marks a principal result. The typography draws on [Arun Debray’s algebraic geometry notes](https://adebray.github.io/lecture_notes/m390c_AGnotes.pdf) and [Ravi Vakil’s The Rising Sea](https://math.stanford.edu/~vakil/216blog/FOAGnov1817public.pdf).
 

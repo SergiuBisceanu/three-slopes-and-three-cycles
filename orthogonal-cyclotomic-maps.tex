@@ -163,6 +163,16 @@ bound is $q>p^2-p+1$, and $q\ge p^2$. In characteristic three take
 $s=3$ in the subfield construction. In each case the symmetry group
 has order two, as required.
 \end{proof}
+
+One detail about $d=q-1$ in \cite[Theorem~11]{FW} deserves mention.
+The index-two map used there requires odd $q$. For even $q\ge8$,
+Evans's map in \cite[(6)]{FW} already has the required least index.
+With $a\ne0,1$, $H=\{0,1,a,a+1\}$ and $c\notin H$, it satisfies
+$\theta(x)-a^2x=a(a+1)(x+\mathbf1_{H+c}(x))$.
+Addition by $1$ preserves $H+c$, so $L_{a^2}$ is a partner.
+A \href{https://github.com/SergiuBisceanu/three-slopes-and-three-cycles/blob/main/FearWanless/Classification.lean}{Lean proof}
+of Theorem~\ref{main} includes the ten exclusions.
+
 \begin{thebibliography}{9}
 \bibitem{CW} N.~J. Cavenagh and I.~M. Wanless,
 \href{https://doi.org/10.1016/j.dam.2009.09.006}{On the number of transversals in Cayley tables of cyclic groups},
