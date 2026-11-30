@@ -14,7 +14,7 @@ For an odd prime $p$, the period-three polynomial of $x^2+c$ splits completely f
 
 ## Orthogonal cyclotomic orthomorphisms of large least index
 
-For $q=3d+1$ there exists an orthomorphism of $\mathbb F_q$ of least cyclotomic index $d$ orthogonal to a linear orthomorphism exactly when $q\notin\{7,13\}$. In the other family left by Fear and Wanless, the remaining possible exceptions have $q=2d+1$ with both $d$ and $q$ prime.
+With exactly ten exceptions, $\mathbb F_q$ admits orthogonal orthomorphisms of least indices $1$ and $d$ for every prime power $q$ and every $d\mid(q-1)$. This proves a conjecture of Fear and Wanless. For every prime $p\ge13$, blocks of lengths four and five give index $(p-1)/2$ with scalar partner $x\mapsto 4x/3$.
 
 [Paper](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex)
 

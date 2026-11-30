@@ -1,6 +1,56 @@
 #!/usr/bin/env python3
-"""Verify the translated-subgroup examples and two Frobenius examples."""
+"""Verify the block construction, translated-subgroup switches and Frobenius examples."""
 from itertools import product
+from math import isqrt
+
+
+FOUR = (0, 2, 0, -2)
+FIVE = (0, 1, 2, -2, -1)
+
+
+def check_blocks():
+    """Check where each block sends its entries before reducing modulo p."""
+    for word in (FOUR, FIVE):
+        n = len(word)
+        block = set(range(n))
+        assert {i + y for i, y in enumerate(word)} == block
+        for j, offset in [(2, 1), (3, 3)]:
+            expected = (block - {offset, n - offset}) | {-offset, n + offset}
+            assert {i + j*y for i, y in enumerate(word)} == expected
+
+
+def check_prime_blocks(p):
+    """Test the three required permutations and the full multiplicative stabilizer."""
+    fives = 1 if p % 4 == 1 else 3
+    fours = (p - 5*fives) // 4
+    word = FIVE*fives + FOUR*fours
+    assert len(word) == p
+    center = 5*fives * pow(2, -1, p) % p
+    g = word[center:] + word[:center]
+    assert all(g[-x] == -g[x] for x in range(p))
+    theta = [(2*x + 2*y) % p for x, y in enumerate(g)]
+    for s in (0, 1, 4 * pow(3, -1, p) % p):
+        assert len({(y - s*x) % p for x, y in enumerate(theta)}) == p
+
+    # A symmetry must carry a value 2 of g to another value of g.
+    assert 2 in g
+    candidates = {y * pow(2, -1, p) % p for y in set(g)} - {0}
+    if p <= 101:
+        candidates = range(1, p)
+    symmetries = {t for t in candidates
+                  if all(theta[t*x % p] == t*theta[x] % p for x in range(p))}
+    assert symmetries == {1, p - 1}
+
+
+def check_prime_range():
+    primes = {p for p in range(2, 10_001)
+              if all(p % d for d in range(2, isqrt(p) + 1))}
+    small = {p for p in primes if 13 <= p <= 1_000}
+    safe = {p for p in primes if p >= 13 and (p - 1)//2 in primes}
+    for p in sorted(small | safe):
+        check_prime_blocks(p)
+    print(f"Block construction: all {len(small)} primes from 13 to 1000 "
+          f"and all {len(safe)} safe primes from 13 to 10000.")
 
 
 def check_switch(p, k, r, a, b, h):
@@ -93,6 +143,8 @@ def check_frobenius(field, s):
 
 
 if __name__ == "__main__":
+    check_blocks()
+    check_prime_range()
     check_switch(103, 6, 2, 56, 46, 2)
     check_switch(157, 6, 3, 144, 12, 2)
     check_switch(191, 5, 2, 149, 43, 1)

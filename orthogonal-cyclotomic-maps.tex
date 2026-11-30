@@ -24,11 +24,11 @@
 \hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
 \begin{document}
 \begin{abstract}
-For $q=3d+1$ there exists an orthomorphism of $\F_q$ of least cyclotomic
-index $d$ orthogonal to a linear orthomorphism exactly when $q\notin\{7,13\}$.
-This settles one of the two families left by Fear and Wanless.
-In the other family the only possible further exceptions have
-$q=2d+1$ with both $d$ and $q$ prime.
+With exactly ten exceptions, $\F_q$ admits orthogonal orthomorphisms
+of least indices $1$ and $d$ for every prime power $q$ and every
+$d\mid(q-1)$. This proves a conjecture of Fear and Wanless. For every
+prime $p\ge13$, blocks of lengths four and five give index $(p-1)/2$
+with scalar partner $x\mapsto 4x/3$.
 \end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -36,147 +36,126 @@ $q=2d+1$ with both $d$ and $q$ prime.
 \widowpenalty=10000
 \clubpenalty=10000
 
-Let $F=\F_q$. An \emph{orthomorphism} is a map $\theta:F\to F$ for which
-both $\theta$ and $\theta-\id$ are permutations. Two orthomorphisms are
-\emph{orthogonal} if their difference is a permutation. Write
-$L_b(x)=bx$. A scalar map $L_b$ is an orthomorphism precisely when
-$b\notin\{0,1\}$. For a map fixing zero, the multiplicative symmetries form
-the subgroup
+Let $F=\F_q$. An \emph{orthomorphism} is a permutation $\theta$ of $F$
+for which $\theta-\id$ is a permutation. Two orthomorphisms are
+\emph{orthogonal} if their difference is a permutation. Write $L_b(x)=bx$.
+This is an orthomorphism for $b\ne0,1$. If $\theta$ fixes zero, its
+\emph{least cyclotomic index} is $[F^\times:\Stab(\theta)]$, where
 \[
-  \Stab(\theta)=\{t\in F^\times:\theta(tx)=t\theta(x)\text{ for all }x\in F\}.
+ \Stab(\theta)=\{w\in F^\times:\theta(wx)=w\theta(x)\text{ for every }x\in F\}.
 \]
-The \emph{least cyclotomic index} is $[F^\times:\Stab(\theta)]$, since
-$\Stab(\theta)$ is the largest subgroup on all of whose cosets
-$\theta(x)/x$ is constant.
-
-Evans asked which types of orthomorphisms over prime fields can be orthogonal
-to a nonlinear cyclotomic orthomorphism of prescribed index
-\cite[Problem~27]{Evans}. In 2017 Fear and Wanless considered pairs of prescribed
-least indices over all finite fields. When one member is scalar, their
-Theorem~11 gives existence outside ten exceptions and two possible further
-families. They conjectured that the ten exceptions suffice and singled out
-both families in their concluding remarks \cite[Theorem~11 and \S5]{FW}.
+Indeed, $\Stab(\theta)$ is the largest subgroup on whose cosets the multiplier $\theta(x)/x$ is constant.
 
 \principalresult
 \begin{theorem}\label{main}
-Let $d\mid(q-1)$. There is an orthomorphism of $\F_q$ of least cyclotomic
-index $d$ orthogonal to a scalar orthomorphism, except for the ten pairs
+Let $q$ be a prime power and $d$ a positive divisor of $q-1$. There
+exists an orthomorphism of $\F_q$ of least
+cyclotomic index $d$ orthogonal to a scalar orthomorphism if and only if
+$(q,d)$ is absent from the list
 \[
-  (2,1),(3,1),(3,2),(4,3),(5,2),(5,4),(7,2),(7,3),(7,6),(13,4)
+ (2,1),(3,1),(3,2),(4,3),(5,2),(5,4),(7,2),(7,3),(7,6),(13,4).
 \]
-and possibly for $(q,d)=(2\ell+1,\ell)$ with $\ell>50$ and both $\ell$
-and $2\ell+1$ prime. In the family $q=3d+1$, the only exceptions are $(7,2)$ and $(13,4)$.
 \end{theorem}
 
-\section{Prescribing the multiplicative symmetries}
-Fear and Wanless modify a scalar orthomorphism on pairs $\{x,-x\}$ in
-their Lemma~7 and count the scalar partners of a near-linear orthomorphism
-in their Theorem~10 \cite{FW}. We use one local change that preserves
-several differences with scalar maps, and place copies in an orbit under
-a prescribed subgroup.
+Fear and Wanless proposed this list in their work on Evans's question
+about orthogonal pairs of prescribed indices \cite[Problem~27]{Evans}.
+Their Theorem~11 leaves two families with $d>50$, namely
+$q=3d+1$ and $q=2d+1\equiv3\pmod4$ \cite{FW}. We begin with the prime
+fields in the second family. Cavenagh and Wanless used blocks to build
+transversals of cyclic addition tables \cite{CW}. Our two blocks preserve
+a fourth projection and the required symmetry $x\mapsto-x$.
 
+\section{Four projections from two blocks}
+\begin{lemma}\label{blocks}
+For every prime $p\ge13$ there is an orthomorphism of $\F_p$ with
+symmetry group $\{1,-1\}$ orthogonal to $L_{4/3}$.
+\end{lemma}
+\begin{proof}
+Write $p=5b+4a$, taking $b=1$ if $p\equiv1\pmod4$ and $b=3$ otherwise.
+Starting at zero, divide the cyclic list of residues into $b$ blocks of
+length five followed by $a$ of length four. On each block assign the
+displacement $u$ in the indicated order. The last two columns give the
+images of the block starting at zero, in the order of its inputs.
+\[
+\begin{array}{c|c|c|c}
+ m & u(i) & i+2u(i) & i+3u(i)\\ \hline
+ 4 &(0,2,0,-2)&(0,5,2,-1)&(0,7,2,-3)\\
+ 5 &(0,1,2,-2,-1)&(0,3,6,-1,2)&(0,4,8,-3,1)
+\end{array}
+\]
+The map $i\mapsto i+u(i)$ permutes each block. For $j=2,3$ put
+$c=1,3$, respectively. On a block $[v,w)$ the map $x\mapsto x+ju(x)$
+removes $v+c,w-c$ from the image and adds $v-c,w+c$. At every boundary
+the changes from its two blocks cancel, counting multiplicities. Hence
+$x\mapsto x+ju(x)$ permutes $\F_p$ for $j=1,2,3$.
+
+Reflection $x\mapsto5b-x$ reverses each run of blocks. At a block
+boundary $u=0$, and at interior offsets $i$ and $m-i$ the two values
+are opposite. Thus $g(x)=u(x+5b/2)$ is odd. The three permutations
+survive this translation, since $x+jg(x)=(x+5b/2)+ju(x+5b/2)-5b/2$.
+Put $\theta(x)=2(x+g(x))$. Then $\theta$, $\theta-\id$ and
+$\theta-L_{4/3}$ are nonzero scalar multiples of $x+jg(x)$ for
+$j=1,2,3$, respectively. A symmetry of $\theta$ also preserves
+$g(\F_p)=\{0,\pm1,\pm2\}$ by multiplication. It must send both $1$ and
+$2$ into $\{\pm1,\pm2\}$, so it is $\pm1$. Oddness gives both.
+\end{proof}
+
+\newpage
+\section{Prescribing the multiplicative symmetries}
+Fear and Wanless switch the multipliers on pairs $\{x,-x\}$ in their
+Lemma~7. Here we switch on translates of a subgroup.
 \begin{proposition}\label{switch}
 Let $H,T\subset F^\times$ be subgroups of orders $k\ge4$ and $r$.
-If $q>1+k+(r-1)k^2$, then some orthomorphism of $F$ has symmetry group
-exactly $T$ and is orthogonal to at least $k-3$ distinct scalar orthomorphisms.
+If $q>1+k+(r-1)k^2$, some orthomorphism of $F$ has symmetry group
+$T$ and is orthogonal to at least $k-3$ distinct scalar orthomorphisms.
 \end{proposition}
-
 \begin{proof}
-Choose distinct $u,v\in H\setminus\{1\}$ and set
-\[
-   b=\frac{1-v}{u-v},\qquad a=ub.
-\]
-Then $a/b=u$ and $(a-1)/(b-1)=v$. In particular $a,b$ are distinct and
-both avoid $0,1$. For $e\in H\setminus\{1\}$ define
-\[
-  s_e=\frac{a-eb}{1-e}.
-\]
-The $k-1$ values $s_e$ are distinct since $a\ne b$, and none equals
-$a$ or $b$. They include $s_u=0$ and $s_v=1$. Each satisfies
-$(a-s_e)H=(b-s_e)H$.
+Choose distinct $u,v\in H\setminus\{1\}$. Put $b=(1-v)/(u-v)$ and
+$a=ub$, so $a/b=u$ and $(a-1)/(b-1)=v$. As $e$ ranges over
+$H\setminus\{1\}$, the $k-1$ distinct values $s=(a-eb)/(1-e)$
+include $0,1$ and satisfy $(a-s)H=(b-s)H$.
 
-Choose $h\in F^\times$ so that the sets $S_t=t(h+H)$, $t\in T$, are
-pairwise disjoint and avoid zero. We must exclude $0$ and the $k$ elements
-of $-H$. An intersection of distinct copies implies $h+x=w(h+y)$
-for some $x,y\in H$ and $w\in T\setminus\{1\}$. Each triple excludes
-at most one $h$, so the hypothesis guarantees a choice. Put
-\begin{equation}\label{map}
- \theta(z)=
- \begin{cases}
-  bth+atx,& z=t(h+x),\quad t\in T,\ x\in H,\\
-  bz,& z\notin\bigcup_{t\in T}S_t .
- \end{cases}
-\end{equation}
-For $s=s_e$ the image of $S_t$ under $\theta-L_s$ is
+Choose $h\ne0$ so that the sets $S_t=t(h+H)$, $t\in T$, are disjoint
+and avoid zero. The $k$ values in $-H$ are forbidden. Each equation
+$h+x=w(h+y)$ with $x,y\in H$, $w\in T\setminus\{1\}$ excludes one
+more value, so the bound on $q$ suffices. Put
 \[
-  (b-s)th+(a-s)tH=(b-s)t(h+H)=(b-s)S_t.
+ \theta(t(h+x))=bth+atx\quad(t\in T,\ x\in H),\qquad
+ \theta(z)=bz\quad\bigl(z\notin\textstyle\bigcup_t S_t\bigr).
 \]
-Each restriction is injective, and outside the copies $\theta-L_s$ equals
-$L_{b-s}$. Thus every $\theta-L_s$ is a permutation. The values $s=0,1$
-give the orthomorphism property, and the other $k-3$ give its scalar partners.
-
-Multiplication by $T$ permutes the copies equivariantly in \eqref{map}.
-Conversely a symmetry $w$ of $\theta$ preserves the support of $\theta-L_b$,
-which is exactly their union because $(a-b)tx\ne0$. On that support form
-\[
-   z-\frac{\theta(z)-bz}{a-b}=th\qquad (z\in S_t).
-\]
-This expression commutes with multiplication by $w$, so $w$ preserves
-its image $hT$. As $h\ne0$, this implies $w\in T$.
+For each $s$ above, $\theta-L_s$ maps $S_t$ bijectively onto
+$(b-s)th+(a-s)tH=(b-s)S_t$ and equals $L_{b-s}$ elsewhere.
+This gives the promised permutations. The formula is $T$-equivariant.
+Any further symmetry preserves the support $\bigcup_t S_t$ of
+$\theta-L_b$, hence also the image of $z-(\theta(z)-bz)/(a-b)$ there.
+This image is $hT$, whose stabilizer is exactly $T$.
 \end{proof}
 
-\begin{lemma}\label{subfield}
-If $q=s^n$ for a prime power $s>2$ and $n\ge2$, then an orthomorphism of
-$\F_q$ of least index $(q-1)/(s-1)$ is orthogonal to a scalar orthomorphism.
-\end{lemma}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+We will also use a subfield construction. If $q=s^n$ with $s>2$ a
+prime power and $n\ge2$, let $B=(F^\times)^{s-1}$. This is a proper
+subgroup of order at least $s+1$. Choose $a\notin B$ in $F^\times$
+and $c\in B\setminus\{1\}$. Then $x\mapsto ax^s$ is orthogonal to
+$L_c$ and is an orthomorphism. For $t=1,c$, the $\F_s$-linear map
+$ax^s-tx$ has trivial kernel since $t/a\notin B$. Its symmetries are
+exactly $\F_s^\times$.
 
-\begin{proof}
-The subgroup $B=(F^\times)^{s-1}$ has index $s-1$ and order at least
-$s+1$. Choose $a\in F^\times\setminus B$ and $c\in B\setminus\{1\}$.
-Set $\theta(x)=ax^s$. For $t=1,c$ the $\F_s$-linear map
-$\theta-L_t$ has trivial kernel, since a nonzero root would give
-$t=ax^{s-1}\in aB$. Both differences are therefore bijections, as is
-$\theta$ by Frobenius. Its multiplicative symmetries are exactly the
-solutions of $w^{s-1}=1$, namely $\F_s^\times$.
+Suppose first that $q=3d+1$, $d>50$. For odd $q$, take $k=6,r=3$
+in Proposition~\ref{switch}, whose bound is $q>79$. For even
+$q=2^m$, divisibility by three makes $m$ even, so take $s=4$ in the
+subfield construction. Both give symmetry group of order three.
+
+Finally let $q=2d+1\equiv3\pmod4$, $d>50$. Lemma~\ref{blocks} treats
+prime $q$. For a proper prime power $q=p^m$ of characteristic $p\ge5$,
+take $H=\F_p^\times$ and $r=2$ in Proposition~\ref{switch}. Its
+bound is $q>p^2-p+1$, and $q\ge p^2$. In characteristic three take
+$s=3$ in the subfield construction. In each case the symmetry group
+has order two, as required.
 \end{proof}
-
-\section{Proof of the theorem}
-By \cite[Theorem~11]{FW} it suffices to treat $d>50$ with either $q=3d+1$ or
-$q=2d+1\equiv3\pmod4$.
-
-Suppose $q=3d+1$. For odd $q$ we have $6\mid q-1$. Apply
-Proposition~\ref{switch} with $k=6$ and $r=3$ since $q>79$.
-The resulting index is $(q-1)/3=d$. For even $q=2^m$, divisibility by
-$3$ forces $m$ even. Write $q=4^n$ and use Lemma~\ref{subfield} with
-$s=4$.
-
-Now suppose $q=2d+1\equiv3\pmod4$, so $d$ is odd. If $d$ is composite,
-let $\ell$ be its smallest prime divisor. For $\ell=3$ choose $k=6$,
-$r=2$ in Proposition~\ref{switch}, for which $q>43$ suffices. For
-$\ell\ge5$ use $k=\ell$, $r=2$. In this case $d\ge\ell^2$, so
-$q\ge 2\ell^2+1>1+\ell+\ell^2$. Either way the resulting index is
-$(q-1)/2=d$.
-
-It remains to consider prime $d$. If $q=p^m$ is a proper prime power,
-$q\equiv3\pmod4$ forces $m\ge3$ odd, and
-\[
- d=\frac{p-1}{2}(1+p+\cdots+p^{m-1}).
-\]
-Primality of $d$ forces $p=3$. Lemma~\ref{subfield} with $s=3$ gives the
-required index. For prime $q$ the possibilities left are precisely those
-in Theorem~\ref{main}. \hfill$\blacksquare$
-
-\medskip
-For a concrete example take $q=157$. Let $H$ have order $6$,
-$T=\{1,12,144\}$ and $h=2$. The element $b=12$ has order three and
-$a=b^2=144$. The ratios $a/b$, $(a-1)/(b-1)$ and $(a+1)/(b+1)$ are
-$12,13,144\in H$, respectively. Here
-$H=\{1,12,13,144,145,156\}$. The three sets $t(2+H)$ are disjoint,
-avoid zero, and account for exactly $18$ modified inputs. Formula
-\eqref{map} gives an orthomorphism of least index $52$ orthogonal to
-$x\mapsto-x$.
-
 \begin{thebibliography}{9}
+\bibitem{CW} N.~J. Cavenagh and I.~M. Wanless,
+\href{https://doi.org/10.1016/j.dam.2009.09.006}{On the number of transversals in Cayley tables of cyclic groups},
+Discrete Appl. Math. \textbf{158} (2010), 136--146.
 \bibitem{Evans} A.~B. Evans,
 \emph{Orthomorphism graphs of groups}, Lecture Notes in Mathematics
 \textbf{1535}, Springer, Berlin, 1992.
