@@ -40,23 +40,23 @@ and the bound is attained.
 \clubpenalty=10000
 
 Over $\F_{197}$, multiply each nonzero square by $109$ and each nonsquare
-by $85$. Both multipliers are squares. The resulting map $f$ therefore
-preserves each half of the multiplicative group, while doubling interchanges
-the halves. The two congruences $109(1+109)=2\cdot85$ and
-$85(1+85)=2\cdot109$ verify a functional equation on all 196 inputs,
+by $85$. Both multipliers are squares, so the resulting map $f$ permutes
+the squares and nonsquares separately. Doubling interchanges them. Since
+$109(1+109)=2\cdot85$ and $85(1+85)=2\cdot109$ in $\F_{197}$, we get
 \begin{equation}\label{FE}
                  f(2x)=f(x)+f(f(x)).
 \end{equation}
-Singh had asked whether the identity might be the only odd permutation
-satisfying \eqref{FE} when $2$ is a primitive root \cite{Singh}.
-The example above answered the question in December 2025 \cite{Bisceanu}.
+Here $-1$ is a square, so $f$ is odd. Also $2^{98}=-1$ and
+$2^{28}=104$, so $2$ generates $\F_{197}^\times$. This was the
+counterexample \cite{Bisceanu} to Singh's question whether the identity
+is the only odd permutation satisfying \eqref{FE} when $2$ is a primitive
+root \cite{Singh}.
 
-Call $s(x)=f(x)/x$ the \emph{slope} at $x$. With two slopes, Singh showed
-that doubling must interchange the two fibres \cite{Three}. With three
-slopes, he reported that he could not determine the three sets. He
-then assumed that they were the cubic cosets and investigated the resulting
-equations. This leaves a question one can settle before trying to solve a
-single one of those equations. Does doubling carry each slope fibre onto the next?
+Call $s(x)=f(x)/x$ the \emph{slope} at $x$. Singh showed that with
+two slopes, doubling must interchange the two fibres \cite{Three}.
+For three slopes he took the fibres to be the three cosets of the cubes
+and worked out the equations under that assumption. We show that the
+functional equation itself forces this choice.
 
 \principalresult
 \begin{theorem}\label{main}
@@ -73,21 +73,20 @@ The number of such maps is one of $0,3,6,9$.
 
 The first prime admitting one is $6469$. The slopes on $H,2H,4H$ are
 $441,3859,5400$ and all three belong to $4H$. At $p=33\,297\,109$ all
-nine maps occur. Theorem~\ref{list} gives the test for every qualifying
-prime. Without primitivity, different multiplicative cosets can carry the
-same three slopes with independent choices of starting slope.
+nine maps occur. Theorem~\ref{list} gives the test at every prime for which $2$ is a
+primitive root. If $2$ generates only a subgroup, the same three slopes
+can occur on several cosets, with a separate choice of starting slope on each.
 Corollary~\ref{manymaps} shows that the mean number of odd three-slope
 solutions over all primes tends to infinity.
 
 
-Singh also posed an explicit algebraic question \cite{MSE}. For each
-permutation of the three indices he had a system of equations. Would
-equating the elementary symmetric polynomials give the same radical
-ideal as taking the union of the six systems? And where do any extra points lie? The answer is already visible at
-$(1,0,0)$ in odd characteristic. The symmetric equations vanish there,
-while on any of the six original branches one zero forces the next
-coordinate to be zero. Theorem~\ref{boundary} determines the entire
-boundary. Over $\overline{\Q}$ the original union has seventeen points. At
+Singh also asked whether one could replace his six systems, one for
+each permutation of the three indices, by equations in the elementary
+symmetric polynomials and still get the same radical ideal \cite{MSE}.
+Try $(1,0,0)$ in odd characteristic. The symmetric equations vanish
+there, while on any of the six original branches one zero forces the next
+coordinate to be zero. Theorem~\ref{boundary} shows that all the extra
+points lie on the three coordinate axes. Over $\overline{\Q}$ the original union has seventeen points. At
 $(1,1,1)$ its reduced ideal, the symmetric ideal and the product of the six
 branch ideals have local colengths $1,6,56$, respectively.
 
@@ -102,15 +101,14 @@ put $S=s(X)$. To each $x\in X$ attach the triple
 \[
              (u,v,w)=(s(x),s(2x),s(f(x))).
 \]
-Think of this as a directed edge $u\to v$ carrying the label $w$. Its
-weight is the number of inputs giving that edge. There are two facts
-about this record. First, division of \eqref{FE} by $f(x)$ gives
+Draw an edge $u\to v$ with label $w$ and count how many inputs give
+that edge. Dividing \eqref{FE} by $f(x)$ gives
 \begin{equation}\label{ratio}
                          \frac vu=h(w),\qquad h(w)=\frac{1+w}{2}.
 \end{equation}
-Thus an ordered pair has only one possible label. A loop would give
-$w=1$, which does not occur on $X$. Second, if $N_u$ inputs have
-slope $u$, then
+Thus the ordered pair determines its label. A loop would give
+$w=1$, which does not occur on $X$. Give each edge its count as a
+weight. If $N_u$ inputs have slope $u$, then
 \begin{equation}\label{balance}
   \sum_{\text{source }u}\!\!\mathrm{weight}
   =\sum_{\text{target }u}\!\!\mathrm{weight}
@@ -120,10 +118,10 @@ Indeed $x$, $2x$ and $f(x)$ each run through $X$. In particular the
 three lists have the same multiplicities as ordinary integers, even
 though the slopes belong to a field of positive characteristic.
 
-The count already settles one case for any number of slopes. If each ratio in $h(S)$
-occurs on at most one ordered pair of slopes, there are at most $|S|$
-edges. Each vertex has both an entrance and an exit, so doubling permutes
-the slopes. If doubling generates $G$ and $f\ne\id$, then $X=G$ and the
+Suppose each ratio in $h(S)$ occurs on at most one ordered pair of slopes.
+Then there are at most $|S|$ edges. By \eqref{balance} each vertex has
+an incoming and an outgoing edge, so it has exactly one of each.
+Doubling therefore permutes the slopes. If doubling generates $G$ and $f\ne\id$, then $X=G$ and the
 slopes follow a single cycle. Writing $k=|S|$, we have $k\mid q-1$ and
 the fibres are the cosets of $\langle 2^k\rangle$. More generally, for $f(gx)=\alpha f(x)+\beta f(f(x))$
 with $g$ a generator and $\beta\ne0$, the same counting argument works
@@ -136,8 +134,8 @@ entries. A unique successor then gives cosets of $\langle g^k\rangle$.
 If $|s(X)|=3$, doubling acts on the three slopes by a single 3-cycle.
 \end{lemma}
 \begin{proof}
-Suppose a slope has two successors. We must then use at least four
-ordered edges with only three ratios. Two edges with a common ratio
+Suppose a slope has two successors. There are then at least four
+edges and only three ratios. Two edges with a common ratio
 cannot share their source or their target. On three vertices they
 either form a path through three distinct slopes, making the slope set
 a geometric progression, or exchange two slopes, which must be opposites.
@@ -203,8 +201,8 @@ Thus $t=-3$ in characteristic $11$, and $(A,B,C)=(9,6,4)$.
 At an input $x$ of slope $4$ the only outgoing edge is $4\to9$ with
 label $9$. It gives $s(2x)=s(f(x))=s(4x)=9$, a loop.
 
-Each slope must therefore have a unique successor. Each also has an
-entrance, and a permutation of three vertices without loops is a 3-cycle.
+Each slope therefore has a unique successor. Every slope occurs as a
+successor, and a permutation of three slopes without a fixed point is a 3-cycle.
 \end{proof}
 
 For a primitive root $2$, a single fixed point would force $f=\id$.
@@ -215,14 +213,14 @@ three, namely $H,2H,4H$. Finally $-1=(-1)^3\in H$, which proves oddness.
 
 \section{Evaluating a composition on cosets}\label{calculus}
 
-To see why a slope cycle alone is insufficient, return to the two-piece example.
-If the slopes $a,b$ both preserve the squares and the nonsquares, the
+Return to the two-piece example. If both slopes $a,b$ are squares, the
 equations reduce to $b=T(a)$ and $a=T(b)$, where $T(a)=a(1+a)/2$.
 For $a\ne b$, subtraction gives $a+b=-3$, and substitution gives
 $ab=6$. At $p=53$ the roots of $X^2+3X+6$ are $19,31$. They satisfy
 both scalar equations, but both multipliers exchange the pieces.
 At $p=197$ the roots $85,109$ preserve the pieces and give the desired
-map. We need to record where a point lands before evaluating $f$ again.
+map. In evaluating $f(f(x))$, we must use the slope on the coset
+containing $f(x)$.
 
 Take $G=\F_q^\times=\langle g\rangle$, $d\mid q-1$, $n=(q-1)/d$,
 $H=\langle g^d\rangle$, $C_i=g^iH$, and $\zeta=g^n$. Write $f(x)=a_i x$
@@ -233,7 +231,7 @@ $H$, the action on the cosets is the unique map $\sigma$ with
 \end{equation}
 Each $C_i$ maps bijectively onto $C_{\sigma(i)}$, so $f$ is bijective
 exactly when $\sigma$ is a permutation. These are first-order cyclotomic
-permutations \cite{Wreath}. Here the extra condition comes from composing the permutation with itself.
+permutations \cite{Wreath}.
 
 \begin{proposition}\label{wordprop}
 A composition of such permutations, their inverses and dilations again
@@ -248,14 +246,14 @@ equivalent to the $d$ divisibilities
 \]
 \end{proposition}
 \begin{proof}
-Starting in $C_i$, first multiply by $v_i$, then by the coefficient of
+For $x\in C_i$, first multiply by $v_i$, then by the coefficient of
 $U$ on $C_{\tau(i)}$. Reversing the operation gives the inverse formula.
 A polynomial vanishes on $C_i$ precisely when the product of the distinct
 linear factors indexed by that coset divides it. That product is $X^n-\zeta^i$.
 \end{proof}
 
 For \eqref{FE}, take $g=2$. A point $x$ in $C_i$ has $2x$ in $C_{i+1}$
-and $f(x)$ in $C_{\sigma(i)}$. We obtain the full test
+and $f(x)$ in $C_{\sigma(i)}$. Substituting in \eqref{FE} gives
 \begin{equation}\label{word}
   2a_{i+1}=a_i(1+a_{\sigma(i)}),\qquad
   a_i^n=\zeta^{\sigma(i)-i},\qquad \sigma\in S_d .
@@ -271,8 +269,9 @@ conjugates $N$ to squaring on the projective line. For
 $f(2x)=2f^{\circ2}(x)-4x$ on fixed cosets the recurrence is $a\mapsto
 a^2-2$. Writing $a=z+z^{-1}$ over $\F_{q^2}$ gives the next coefficient
 $z^2+z^{-2}$. The two parameters $z,z^{-1}$ represent the same
-coefficient. In both examples \eqref{membership} determines which finite,
-nonzero coefficient cycles actually lift.
+coefficient. In both examples the coefficients give a permutation of
+$G$ precisely when they also pass the coset test \eqref{membership}
+for the prescribed action.
 
 There is also a degree obstruction on the whole group. If a nonidentity
 solution of \eqref{FE} is represented by its polynomial $F$ of degree
@@ -306,9 +305,9 @@ For the forward shift $\sigma(i)=i+1$, equation \eqref{word} instead
 gives $1/a_{i+1}-1=2(1/a_i-1)$. Going round three times forces
 $7(1/a_i-1)=0$. The prime $7$ does not have primitive root $2$.
 
-For the backward shift it pays to see why a Möbius transformation occurs.
-Temporarily replace the $2$ in the scalar equations by an arbitrary
-nonzero scalar $\lambda$. The three equations are
+For the backward shift, subtracting consecutive equations gives a
+Möbius transformation. To see it, replace $2$ in the scalar equations by
+a nonzero parameter $\lambda$ and write
 \begin{equation}\label{back}
        \lambda b=a(1+c),\qquad \lambda c=b(1+a),\qquad \lambda a=c(1+b).
 \end{equation}
@@ -345,15 +344,15 @@ the two polynomials have at most $6+3$ roots. This completes
 Theorems~\ref{main} and~\ref{list}.
 \end{proof}
 
-\smallskip\noindent\emph{Which cubic field?}
+\smallskip\noindent\emph{The cubic field.}
 At $\lambda=2$ the parameter is $u=5/2$. With $\theta=-2a-2$
 the integral model is $\theta^3-\theta^2-30\theta+64=0$. This
 identifies the cyclic cubic field of conductor $91$ and discriminant
 $91^2$ listed as $3.3.8281.1$ in the LMFDB \cite{LMFDB}.
-There is a quick way to see the significance of the denominator in
-$5/2$. The integral model has a simple root $1$ modulo two, so the
+The prime $2$ explains why a denominator is needed. The integral model
+has a simple root $1$ modulo two, so the
 field embeds in $\Q_2$. Its Galois group is cyclic, so $2$ splits completely.
-For every \emph{integer} $u$, on the other hand,
+For every \emph{integer} $u$, the polynomial
 $Y^3-uY^2-(u+3)Y-1$ has no root modulo two. Its reduction is an
 irreducible cubic, so $2$ is inert. Thus no integral Shanks parameter
 presents this particular number field. Indeed a prime above two has
@@ -361,14 +360,15 @@ residue field $\F_2$, so no algebraic integer $v$ in this field can
 have both $v$ and $1-v$ units. This also rules out the exceptional-unit
 construction used for two-term dilogarithm identities in \cite{Rogers}.
 
-There is an explicit test for the cubic to split. Its conductor identifies
-the field with a degree-three subfield of $\Q(\zeta_{91})$. The subgroup
+The conductor also gives a congruence test for splitting. The field is
+a degree-three subfield of $\Q(\zeta_{91})$. The subgroup
 fixing it has order $\varphi(91)/3=24$. It contains $-1$ because the
 field is totally real, and the class of $2$ because this prime splits. The order of $2$
 modulo $91$ is $\operatorname{lcm}(3,12)=12$, and $-1$ is not its power
 modulo $7$. Thus the subgroup is $\langle-1,2\rangle$. For $p\nmid 2\cdot91$
-the polynomial $P_3$ splits completely modulo $p$ precisely when $p\equiv\pm2^j\pmod{91}$. Section~\ref{density} studies
-the cubic residue conditions on its roots imposed by the functional equation.
+the polynomial $P_3$ splits completely modulo $p$ precisely when
+$p\equiv\pm2^j\pmod{91}$ for some $j$. To obtain a solution of
+\eqref{FE} we still need all three roots in $4H$ (Section~\ref{density}).
 
 The same cubic occurs with a variable parameter in quadratic dynamics.
 Indeed $X\mapsto X/2+1/4$ conjugates $T$ to $Y\mapsto Y^2+3/16$.
@@ -379,9 +379,9 @@ at parameters $z-1$ and $-z-1$, where $z^2=-4c-7$. Complete splitting
 for some $c$ occurs exactly when $p\notin\{3,5,11,17\}$. Six
 \emph{distinct} roots require the further exclusion of $7,13,19,41$.
 
-\smallskip\noindent\emph{Witnesses.}
-Here are all qualifying primes through $16\,747$, with one triple per
-cyclic rotation. Each row can be checked directly in \eqref{word}.
+\smallskip\noindent\emph{The first examples.}
+These are all the primes up to $16\,747$ for which $2$ is a primitive
+root and a three-slope solution exists. Triples are listed up to rotation. Each row can be checked directly in \eqref{word}.
 \[
 \begin{array}{rcl}
 p&\sigma(i)&(a,b,c)\\ \hline
@@ -409,8 +409,8 @@ H:& (8\,793\,371,\ 18\,343\,298,\ 28\,409\,400),\\
 4H:&(5\,900\,819,\ 31\,863\,584,\ 12\,181\,257).
 \end{array}
 \]
-One can check this witness without constructing the field-sized
-permutations. Trial division verifies primality, and
+The coset and primitive-root tests only require powers of these nine
+entries and of $2$. Trial division verifies primality, and
 $p_0-1=2^2\cdot3\cdot13\cdot461\cdot463$. The five powers
 $2^{(p_0-1)/\ell}$ for these prime divisors, in order, are
 $33\,297\,108$, $6\,503\,861$, $17\,839\,099$, $8\,246\,379$,
@@ -420,8 +420,9 @@ to $(p_0-1)/3$ gives $1$. The last triple gives $4^{(p_0-1)/3}=
 
 \section{What the primitive-root hypothesis buys}
 
-The proof of Lemma~\ref{balancelemma} uses the slope identity \eqref{ratio} and the bijectivity of doubling and $f$ on $X$. Without primitivity there can be several
-doubling orbits, but the same cyclic order of slopes governs all of them.
+Lemma~\ref{balancelemma} only uses \eqref{ratio} and the fact that
+doubling and $f$ each permute $X$. When doubling has several orbits,
+the three slopes on the nonfixed orbits still occur in the same cyclic order.
 
 \begin{corollary}\label{nonprimitive}
 Over a finite field of odd characteristic let $f$ satisfy \eqref{FE}
@@ -447,7 +448,7 @@ the coefficient equations and their coset tests. The choices on different
 orbits therefore give solutions independently.
 \end{proof}
 
-At $p=108\,343$ one can even realize a transposition. Set $U=G^3$,
+For example, a transposition occurs at $p=108\,343$. Set $U=G^3$,
 $K=U^3$ and $(a_0,a_1,a_2)=(14\,108,66\,012,103\,638)$. On
 $3^j2^iK$ put $f(x)=a_i x$ for $0\le i,j<3$. Indeed $|U|=36\,114$,
 $\ord_p(2)=18\,057$, and $3^{36\,114}=56\,069$ has order three.
@@ -460,12 +461,11 @@ blocks give $27$ different odd permutations with the same three slopes.
 
 \section{The primes that admit the cubic construction}\label{density}
 
-For the construction on $H,2H,4H$ it suffices that $p\equiv1\pmod3$
-and $2$ be a noncube. The three cosets are then distinct, and all the
-evaluations on them still hold. We can therefore ask how often the
-roots of the Shanks cubic land in the prescribed class $4H$.
-This is a question about the distribution of primes, with no
-primitive-root conjecture built into it.
+If $p\equiv1\pmod3$ and $2$ is a noncube, $H,2H,4H$ are distinct and
+doubling cycles through them. The construction of Theorem~\ref{list}
+therefore works on these cosets even when $2$ has order less than $p-1$.
+For the backward shift we have to count the primes at which all three
+roots of $P_3$ lie in $4H$.
 
 \principalresult
 \begin{theorem}\label{freq}
@@ -479,8 +479,8 @@ $1/1\,062\,882$.
 Let $K_3$ and $K_6$ denote the splitting fields over $\Q$ of $P_3$ and
 $P_6$. Write $\beta_1,\beta_2,\beta_3$ for the roots of $P_3(4X)$
 and $\alpha_1,\ldots,\alpha_6$ for those of $P_6$. The $\beta_j$ are
-the backward slopes divided by four. Their being cubes is exactly the
-test that the slopes themselves lie in $4H$.
+the backward slopes divided by four. Thus a backward slope lies in $4H$ exactly when the corresponding
+$\beta_j$ is a cube in $\F_p^\times$ after reduction.
 
 \begin{proof}
 Put $B_3=K_3(\zeta_3)$ and $B=K_3K_6(\zeta_3)$, with $\zeta_3$ a
@@ -561,11 +561,11 @@ be an inclusion $\Q(\zeta_\ell,\sqrt[\ell]{2})\subset L$ for some prime
 $\ell$. The degree of that field is $\ell(\ell-1)$ for odd $\ell$,
 by Eisenstein and coprimality of $\ell$ and $\ell-1$.
 Among primes $\ell$, only $2,3$ divide $[L:\Q]$. The splitting prime $p_0$, where
-$2$ is both a nonsquare and a noncube, excludes both inclusions. The
-conditional statement concerns this particular splitting class.
+$2$ is both a nonsquare and a noncube, excludes both inclusions.
 
-The density calculation quantifies the independence of the phases in
-Corollary~\ref{nonprimitive}.
+The mean behaves differently once $2$ can have large index. Each new
+coset in Corollary~\ref{nonprimitive} allows three choices for the
+initial slope.
 
 \begin{corollary}\label{manymaps}
 For each $n\ge1$ a set of primes of density at least $1/(243\cdot2^{5n})$ admits at
@@ -601,9 +601,9 @@ finite-field coset tests, the six branches have equations
 $x_i(1+x_{\sigma(i)})=2x_{i+1}$. On the torus, where all three entries
 are nonzero, solving for the relabelled entries gives
 $v_i=2x_{i+1}/x_i-1$. To ask whether the $v_i$ are a reordering of the
-$x_i$ is to compare two monic polynomials with these roots. This
-observation answers Singh's question over an arbitrary field and for
-any number of coordinates.
+$x_i$ is to compare the two monic polynomials with these root lists.
+Clearing denominators lets us see exactly which extra points appear
+when a coordinate vanishes. The same calculation works with $d$ coordinates.
 
 Let $R=k[x_0,\ldots,x_{d-1}]$, $d\ge2$, with indices modulo $d$. For
 $\lambda\in k$ and $\sigma\in S_d$ put
@@ -719,11 +719,11 @@ indeterminates $Z,U_1,\ldots,U_m$. Its coefficients are invariants.
 Unique factorization recovers the multiset of monic linear factors, so two
 vectors yield the same polynomial exactly when they lie in the same orbit.
 
-For four slopes the same balance identities still hold. However, a repeated
-ratio can now occur on two disjoint pairs, and the proof of
-Lemma~\ref{balancelemma} no longer determines a successor. Whether four
-slope fibres must be multiplicative cosets under the primitive-root
-hypothesis remains a question.
+For four slopes, a repeated ratio can occur on two disjoint pairs.
+The balance identities still hold, but the proof of
+Lemma~\ref{balancelemma} no longer determines the next slope. If $2$ is
+a primitive root and $f$ has exactly four slopes, must their fibres be
+the four cosets of the fourth powers?
 \begin{thebibliography}{99}
 \bibitem{Singh} A. Singh, \emph{A functional equation on
 $\mathbf Z/p\mathbf Z$}, MathOverflow, 5 December 2025.

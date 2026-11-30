@@ -8,13 +8,13 @@ Let $2$ generate $\mathbb F_p^\times$ and let $f$ be a permutation of $\mathbb F
 
 ## Two quadratic three-cycles over a finite field
 
-For an odd prime $p$, the period-three polynomial of $x^2+c$ splits completely for some $c\in\mathbb F_p$ except at $3,5,11,17$. Requiring six distinct roots excludes four further primes, $7,13,19,41$. The paper gives the criterion over every finite field.
+For an odd prime $p$, the third dynatomic polynomial of $x^2+c$ splits completely for some $c\in\mathbb F_p$ exactly when $p\notin\{3,5,11,17\}$. Requiring six distinct roots excludes four further primes, $7,13,19,41$. We give the criterion over every finite field.
 
 [Paper](two-quadratic-three-cycles.pdf) · [TeX](two-quadratic-three-cycles.tex)
 
 ## Orthogonal cyclotomic orthomorphisms of large least index
 
-With exactly ten exceptions, $\mathbb F_q$ admits orthogonal orthomorphisms of least indices $1$ and $d$ for every prime power $q$ and every $d\mid(q-1)$. This proves a conjecture of Fear and Wanless. For every prime $p\ge13$, blocks of lengths four and five give index $(p-1)/2$ with scalar partner $x\mapsto 4x/3$.
+Fear and Wanless conjectured that $\mathbb F_q$ admits orthogonal orthomorphisms of least indices $1$ and $d$ for every divisor $d$ of $q-1$, with just ten exceptional pairs $(q,d)$. We prove their conjecture. For every prime $p\ge13$, blocks of lengths four and five give an orthomorphism of least index $(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
 
 [Paper](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex)
 

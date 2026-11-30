@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the block construction, translated-subgroup switches and Frobenius examples."""
+"""Verify the exceptional pairs in small fields and the three constructions."""
 from itertools import product
 from math import isqrt
 
@@ -142,7 +142,65 @@ def check_frobenius(field, s):
           f"index {(field.order-1)//len(actual)}")
 
 
+def has_scalar_partner(field, index, logarithm):
+    """Decide existence by assigning a multiplier to each of the given cosets."""
+
+    def extend(labels, occupied, candidates):
+        i = len(labels)
+        if i == index:
+            # The least index is the least period of the cyclic multiplier list.
+            return all(labels != labels[h:] + labels[:h] for h in range(1, index))
+        for multiplier, shifts in candidates:
+            targets = {(j, (i + shift) % index) for j, shift in enumerate(shifts)}
+            if occupied.isdisjoint(targets) and extend(labels + [multiplier],
+                                                       occupied | targets, candidates):
+                return True
+        return False
+
+    for partner in range(2, field.order):
+        slopes = (0, 1, partner)
+        candidates = []
+        for multiplier in range(2, field.order):
+            if multiplier == partner:
+                continue
+            # On coset i, the difference at slope s has multiplier m-s.
+            # Its output coset is i + log(m-s) modulo the index.
+            shifts = [logarithm[field.sub(multiplier, s)] for s in slopes]
+            candidates.append((multiplier, shifts))
+        if extend([], set(), candidates):
+            return True
+    return False
+
+
+def check_small_fields():
+    """Decide every admissible pair through order 13, including all ten exceptions."""
+    fields = [FiniteField(p, (0,)) for p in (2, 3, 5, 7, 11, 13)]
+    fields.extend((FiniteField(2, (1, 1)), FiniteField(2, (1, 1, 0)),
+                   FiniteField(3, (1, 0))))
+    exceptions = set()
+    pairs = 0
+    for field in fields:
+        q = field.order
+        for generator in range(1, q):
+            powers = [field.power(generator, i) for i in range(q - 1)]
+            if len(set(powers)) == q - 1:
+                break
+        else:
+            raise AssertionError(f"No primitive element in field of order {q}")
+        logarithm = {x: i for i, x in enumerate(powers)}
+        for d in range(1, q):
+            if (q - 1) % d == 0:
+                pairs += 1
+                if not has_scalar_partner(field, d, logarithm):
+                    exceptions.add((q, d))
+    assert pairs == 28
+    assert exceptions == {(2, 1), (3, 1), (3, 2), (4, 3), (5, 2), (5, 4),
+                          (7, 2), (7, 3), (7, 6), (13, 4)}, sorted(exceptions)
+    print(f"Small fields: {pairs} pairs through order 13; exceptions {sorted(exceptions)}.")
+
+
 if __name__ == "__main__":
+    check_small_fields()
     check_blocks()
     check_prime_range()
     check_switch(103, 6, 2, 56, 46, 2)

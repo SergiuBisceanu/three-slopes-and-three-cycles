@@ -34,34 +34,35 @@ We give the criterion over every finite field.
 \widowpenalty=10000
 \clubpenalty=10000
 
-For $f_c(x)=x^2+c$ write
-$\Phi_{3,c}(x)=(f_c^3(x)-x)/(f_c(x)-x)$, where the superscript denotes
-iteration. Morton and Raianu bounded the number of parameters $c$ for
-which $\Phi_{3,c}$ has a root over $\mathbb F_p$, and asked after their
-Theorem~15 when it can split completely \cite{MR}. Over $\mathbb F_7$ the example $\Phi_{3,0}=(x-1)^6$ shows why multiplicity matters.
+For $f_c(x)=x^2+c$ put
+$\Phi_{3,c}(x)=(f_c^3(x)-x)/(f_c(x)-x)$, where $f_c^3$ is the third
+iterate. Morton and Raianu bounded the number of $c\in\mathbb F_p$ for
+which this sextic has a root. They also asked when it can split completely
+\cite[after Theorem~15]{MR}. Take $c=0$ in $\mathbb F_7$. The sextic is
+$(x^7-1)/(x-1)=(x-1)^6$, and its only root is a fixed point. So it is
+worth asking separately for six distinct roots.
 
-The slope equation $f(2x)=f(x)+f(f(x))$ gives one route to this family.
-Writing $s(x)=f(x)/x$, a slope with $s(f(x))=s(x)$ has successor
-$s(2x)=T(s(x))$ with $T(t)=t(t+1)/2$. The change of variable
-$L(t)=t/2+1/4$ gives $L\circ T\circ L^{-1}(z)=z^2+3/16$ in odd
-characteristic. We allow $c$ to vary in the following theorem.
+One particular $c$ comes from the equation $f(2x)=f(x)+f(f(x))$.
+Write $s(x)=f(x)/x$. Wherever $s(f(x))=s(x)$ we get
+$s(2x)=s(x)(1+s(x))/2$. In odd characteristic the substitution
+$z=s/2+1/4$ turns this quadratic into $z\mapsto z^2+3/16$.
+We let $c$ vary.
 
 \section{Complete splitting}
 \principalresult
 \begin{theorem}\label{split}
-For an odd prime $p$, some $c\in\mathbb F_p$ gives two distinct
-three-cycles in $\mathbb F_p$ if and only if
+Let $q$ be an odd prime power. There is a $c\in\mathbb F_q$ for which
+$x^2+c$ has two three-cycles in $\mathbb F_q$ exactly when
 \[
-             p\notin\{3,5,7,11,13,17,19,41\}.
+             q\notin\{3,5,7,9,11,13,17,19,27,41\}.
 \]
-Some $\Phi_{3,c}$ is a product of six linear factors, with multiplicities
-allowed, if and only if $p\notin\{3,5,11,17\}$.
-For general odd prime powers $q$, the same criteria hold with $p$ replaced
-by $q$. The additional exceptions are $9,27$ for two distinct cycles
-and $9$ for splitting with multiplicities. In characteristic two, a root
-exists over $\mathbb F_{2^m}$ exactly when $3\mid m$ and
-$\operatorname{Tr}_{\mathbb F_{2^m}/\mathbb F_2}(c)=0$.
-In that case there are six distinct roots.
+Allowing repeated roots, some $\Phi_{3,c}$ splits completely exactly when
+$q\notin\{3,5,9,11,17\}$.
+
+For $c\in\mathbb F_{2^m}$, the polynomial $\Phi_{3,c}$ has a root in
+$\mathbb F_{2^m}$ exactly when $3\mid m$ and
+$\operatorname{Tr}_{\mathbb F_{2^m}/\mathbb F_2}(c)=0$. In that case
+all six roots lie in the field and are distinct.
 \end{theorem}
 
 For odd $q$, write $k=\mathbb F_q$ and put
@@ -72,7 +73,7 @@ For odd $q$, write $k=\mathbb F_q$ and put
 \begin{lemma}\label{test}
 For $c\in k$, the polynomial $\Phi_{3,c}$ splits completely over $k$ if and only if
 $-4c-7=z^2$ for some $z$ with $z,-z\in V_q$.
-The six roots are distinct precisely when, in addition,
+In the split case the six roots are distinct precisely when
 $z(z^2+z+7)(z^2-z+7)\ne0$.
 \end{lemma}
 
@@ -83,21 +84,22 @@ over an algebraic closure with the finite points above $c$ of
              c=-\tfrac14(Z(s)^2+7),\qquad
              x=\frac{s^3+2s^2+s+1}{2s(s+1)}.
 \]
-These are the inverse formulas of \cite[(3)--(6)]{MR}. None of $0,-1,\infty$
-lies above finite $c$. Clearing the equation $Z(s)=z$ gives
+These inverse formulas are due to Morton and Raianu \cite[(3)--(6)]{MR}.
+The only poles of $Z$ are $0,-1,\infty$. Clearing the equation $Z(s)=z$ gives
 $s^3-(z-1)s^2-(z+2)s-1=0$, the Shanks polynomial at parameter $z-1$.
 The degree-three map $Z$ is invariant under
 $\psi(s)=-(s+1)/s$ of order three, so its fibres are the orbits of $\psi$.
 A fibre with one rational point therefore splits. Its size is three except
 at a fixed point $s^2+s+1=0$. At such a point $Z(s)=1+3s$, and its branch
 values are the roots of $z^2+z+7$ (in characteristic three they coincide).
-This proves both criteria, since the two fibres coincide exactly when $z=0$.
-The action of $f_c$ on these roots is $s\mapsto\psi(s)$, so six distinct
-roots are exactly two three-cycles.
+The two fibres coincide exactly when $z=0$. Away from this value and the
+branch values, $f_c$ cycles the three roots in each fibre by
+$s\mapsto\psi(s)$. This gives the two three-cycles.
 \end{proof}
 
-When $q=p$, lifting $s$ to an integer gives a rational parameter and
-an exact three-cycle, since the fixed points of $\psi$ in characteristic zero are nonreal.
+Over a prime field, any $s$ in the test lifts to an integer. The same
+formulas then lift $c$ to a rational parameter with a rational three-cycle,
+since $s^2+s+1$ has no rational root.
 
 \begin{proof}[Proof of Theorem~\ref{split}]
 Consider the curve $Z(s)=-Z(t)$ over the $z$-line, with $z=Z(s)$.
@@ -117,20 +119,20 @@ has genus at most four.
 Remove the fibres over $0$, $\infty$ and the branch values. There
 are at most $9+9+4\cdot3=30$ geometric points to remove, since a point
 over a branch value has ramification index at least three. Each remaining
-$k$-point marks two distinct three-cycles. Conversely every parameter
-with two three-cycles gives two choices of sign for $z$ and nine
-ordered lifts for each sign. If $S(q)$ is the number of such parameters,
+$k$-point gives a parameter with two three-cycles. Each such parameter occurs eighteen times,
+with two choices for $z$ and three choices for each of $s$ and $t$. If $S(q)$ is the number of such parameters,
 the Hasse--Weil bound gives
 \[
            |18S(q)-(q+1)|\le 8\sqrt q+30 .
 \]
 In particular $S(q)>0$ for $q\ge127$.
 
-For each smaller odd field the accompanying program checks the two-fibre
-test against direct division of the sextic by its linear factors, for
-every $c$. For prime $q$ only $7,13,19,41$ allow complete splitting
-solely with repetitions. Respective witnesses are $c=0,8,18,29$.
-The seven nonprime orders give the following counts.
+For each odd $q<127$, enumerate $V_q$ and apply Lemma~\ref{test}.
+The accompanying program also checks every $c$ directly by dividing
+the sextic by its linear factors. Among prime orders, $3,5,11,17$ give
+no complete splitting, and $7,13,19,41$ allow splitting only with repeated roots
+(at $c=0,8,18,29$, respectively). For the seven nonprime
+orders the counts are
 \[
 \begin{array}{c|rrrrrrr}
 q&9&25&27&49&81&121&125\\\hline
@@ -138,8 +140,6 @@ q&9&25&27&49&81&121&125\\\hline
 \text{six distinct roots}&0&2&0&2&6&8&8
 \end{array}
 \]
-Together with the prime-field calculation this gives the lists in
-Theorem~\ref{split} for odd $q$.
 
 In characteristic two, $(f_c^3(X)-X)'=-1$, so every root of
 $\Phi_{3,c}$ has exact period three. Over $\mathbb F_{2^m}$ one has
@@ -164,15 +164,16 @@ $Z$ yield the same parameter exactly when they are negatives. Hence
 \]
 Indeed the second fraction counts $S(q)$ together with at most two
 additional unordered pairs $\{z,-z\}$ involving a branch value.
-In particular this gives the leading term for the one-root count
-of \cite[Theorem~15]{MR}.
+Thus for odd $q$ the proportion of parameters giving at least one root
+tends to $5/18$.
 
 \section{Orbits in a cubic lattice}
 
 Let $r$ be the real root of $r^3=r+1$, and put $M=\Z+\Z r^2$.
 In Morton and Raianu's parametrization of rational quadratic three-cycles,
 one numerator is the norm $F(u,v)=u^3+2u^2v+uv^2+v^3=\operatorname N(u+vr^2)$.
-Multiplication by $r$ preserves the norm.
+Since $r$ has norm one, all $r^j(u+vr^2)$ have the same norm. A return
+to $M$ gives another representation by $F$.
 \begin{theorem}\label{main}
 Suppose $\alpha=u+vr^2$ with $\gcd(u,v)=1$ and $|F(u,v)|>1$. Then
 \[
@@ -181,7 +182,8 @@ Suppose $\alpha=u+vr^2$ with $\gcd(u,v)=1$ and $|F(u,v)|>1$. Then
 The bound is attained at norm five.
 \end{theorem}
 
-This is Morton and Raianu's Conjecture~3 \cite{MR}. Its extra restriction
+This is Morton and Raianu's Conjecture~3 \cite{MR}. We use a theorem of
+Bravo, Bravo and Luca on zeros of recurrences \cite{BBL}. The restriction
 $uv(u+v)\ne0$ follows from the hypotheses, since a primitive pair on one
 of the three excluded lines has absolute norm one.
 
@@ -195,9 +197,9 @@ $(x,y,z)$ to $(z,x+z,y)$, so
 \]
 The second formula has determinant $-1$. Thus the sequence determines
 $\alpha$, and shifting the sequence multiplies $\alpha$ by a power of $r$.
-Bravo, Bravo, and Luca \cite{BBL} proved that a nonzero sequence of this
-type with at least three zeros is a multiple of a shift of the sequence
-with initial values $(1,0,0)$. Those values correspond to
+By \cite{BBL}, a nonzero sequence satisfying this recurrence with at
+least three zeros is a multiple of a shift of the sequence starting
+at $(1,0,0)$. Those values correspond to
 $1+r-r^2=r^{-2}$. The multiplier is an integer because the sequence
 contains $1$ before scaling. As multiplication by $r$ is unimodular,
 a primitive $\alpha$ would then be a signed power of $r$, of absolute
@@ -243,9 +245,8 @@ For $a=1$, Morton and Raianu's Theorem~7(a) gives exactly two $c$-triangles.
 This gives Conjecture~2(iv) of \cite{MR} for $c$-triangles. The conjecture
 also concerns triangles formed by edges from three different maps.
 
-At $a=5$ the cubic has a single root modulo five. Both allowable
-representations in the proof of Theorem~\ref{main} occur. Hence the local
-bound is sharp as well.
+For $a=5$ the cubic has just one root modulo five. The two pairs
+$(1,1)$ and $(-3,2)$ above give $C(5)=2$, so equality occurs in the corollary.
 
 \begin{thebibliography}{9}
 \bibitem{BBL} E. F. Bravo, J. J. Bravo, and F. Luca,
