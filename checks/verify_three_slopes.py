@@ -125,7 +125,7 @@ def characteristic_zero_census():
         require(all(evaluate(coefficients, a) != 0 for a in (-1, 0, 1)),
                 "Exclusion of zero, its preimage, and the diagonal root")
 
-    # The transposition formula uses c=b/(2-b), with b=a(1+a)/2.
+    # The transposition formula uses $c=\frac{b}{2-b}$, with $b=\frac{a(1+a)}{2}$.
     require(resultant(P2, [-1,-1,4]) == 72, "Transposition denominator")
     require(resultant(P3, [1,5,7]) != 0, "No backward root is a fixed point of M")
 

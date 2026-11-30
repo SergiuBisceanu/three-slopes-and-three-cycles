@@ -10,7 +10,7 @@ Adarsh Singh had asked whether the identity was the only odd solution when $2$ i
 
 ## Three slopes force cubic cosets in a finite-field functional equation
 
-Suppose $2$ generates $\mathbb F_p^\times$. If a permutation satisfying Singh's equation has exactly three slopes $f(x)/x$, then its slope classes are the three cosets of the cubes. The first example occurs at $p=6469$. There can be at most nine such permutations at one prime, and all nine occur at $p=33\,297\,109$.
+Suppose $2$ generates $\mathbb F_p^\times$. If a permutation satisfying Singh's equation has exactly three slopes $\frac{f(x)}{x}$, then its slope classes are the three cosets of the cubes. The first example occurs at $p=6469$. There can be at most nine such permutations at one prime, and all nine occur at $p=33\,297\,109$.
 
 [Paper · 10 pages](three-slopes.pdf) · [TeX](three-slopes.tex)
 
@@ -24,7 +24,7 @@ The slope recurrence in the first paper leads to a quadratic map. Here the param
 
 A permutation $\theta$ of $\mathbb F_q$ fixing zero has a scalar partner $b\ne0,1$ if $\theta(x)-x$ and $\theta(x)-bx$ both permute the field. The nonzero scalars $w$ with $\theta(wx)=w\theta(x)$ for every $x$ form its symmetry group. Its index in $\mathbb F_q^\times$ is the least cyclotomic index of $\theta$.
 
-Fear and Wanless conjectured that every index $d\mid q-1$ occurs, apart from ten exceptional pairs $(q,d)$. The note proves this conjecture. For every prime $p\ge13$, blocks of lengths four and five give index $(p-1)/2$ with $b=4/3$.
+Fear and Wanless conjectured that every index $d\mid q-1$ occurs, apart from ten exceptional pairs $(q,d)$. The note proves this conjecture. For every prime $p\ge13$, blocks of lengths four and five give index $\frac{p-1}{2}$ with $b=\frac{4}{3}$.
 
 [Paper · 2 pages](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex) · [Lean theorem](FearWanless/Classification.lean)
 

@@ -4,7 +4,7 @@ import FearWanless.Reduction
 
 namespace FearWanless
 
-/-- The prime-field construction even prescribes the partner: x ↦ 4x/3. -/
+/-- The prime-field construction even prescribes the partner: $x \mapsto \frac{4x}{3}$. -/
 theorem prime_prescribed_partner (p : ℕ) [Fact p.Prime] (hp : 13 ≤ p) :
     ∃ f : ZMod p → ZMod p, f 0 = 0 ∧ IsOrthomorphism f ∧
       (stabilizer f).index = (p - 1) / 2 ∧ IsPartner f (4 / 3) := by

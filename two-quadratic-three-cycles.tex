@@ -37,16 +37,16 @@ on the zeros of Padovan sequences.
 \clubpenalty=10000
 
 For $f_c(x)=x^2+c$ put
-$\Phi_{3,c}(x)=(f_c^3(x)-x)/(f_c(x)-x)$, where $f_c^3$ is the third
+$\Phi_{3,c}(x)=\frac{f_c^3(x)-x}{f_c(x)-x}$, where $f_c^3$ is the third
 iterate. Morton and Raianu asked for which primes this sextic can split
 completely \cite[after Theorem~15]{MR}. For $c=11$ in $\mathbb F_{29}$,
 its roots form the cycles $(4,27,15)$ and $(6,18,16)$ \cite[Table~2]{MR}.
-For $c=0$ in $\mathbb F_7$ the sextic becomes $(x^7-1)/(x-1)=(x-1)^6$.
+For $c=0$ in $\mathbb F_7$ the sextic becomes $\frac{x^7-1}{x-1}=(x-1)^6$.
 Its only root is a fixed point.
 
-Our starting example was $f(2x)=f(x)+f(f(x))$. Write $u(x)=f(x)/x$.
-At points where $u(f(x))=u(x)$, doubling sends $u$ to $u(1+u)/2$.
-In odd characteristic, $z=u/2+1/4$ turns this into $z\mapsto z^2+3/16$.
+Our starting example was $f(2x)=f(x)+f(f(x))$. Write $u(x)=\frac{f(x)}{x}$.
+At points where $u(f(x))=u(x)$, doubling sends $u$ to $\frac{u(1+u)}{2}$.
+In odd characteristic, $z=\frac{u}{2}+\frac{1}{4}$ turns this into $z\mapsto z^2+\frac{3}{16}$.
 
 \section{Complete splitting}
 \principalresult
@@ -81,13 +81,13 @@ $z(z^2+z+7)(z^2-z+7)\ne0$.
 The cycle parameter $s=x^2+x+c$ identifies the roots of $\Phi_{3,c}$
 over an algebraic closure with the finite points above $c$ of
 \[
-             c=-\tfrac14(Z(s)^2+7),\qquad
+             c=-\frac{1}{4}(Z(s)^2+7),\qquad
              x=\frac{s^3+2s^2+s+1}{2s(s+1)}.
 \]
 These inverse formulas are due to Morton and Raianu \cite[(3)--(6)]{MR}.
 The only poles of $Z$ are $0,-1,\infty$. Clearing the equation $Z(s)=z$ gives
 $s^3-(z-1)s^2-(z+2)s-1=0$, the Shanks polynomial at parameter $z-1$.
-The map $\psi(s)=-(s+1)/s$ has order three and preserves $Z$.
+The map $\psi(s)=-\frac{s+1}{s}$ has order three and preserves $Z$.
 Since $Z$ has degree three, each fibre is a single $\psi$-orbit.
 Thus one rational point suffices to split a fibre. Under $f_c$ the
 parameter moves from $s$ to $\psi(s)$, so a fibre of size three gives
@@ -159,11 +159,11 @@ at least one root \cite[Theorem~15]{MR}. For odd $q$ write $N(q)$ for this
 number, and let $\chi$ be the quadratic character of $k$ with $\chi(0)=0$.
 The values in $V_q$ correspond to the orbits of $\psi$ on $k\setminus\{0,-1\}$.
 Each nonidentity element fixes the $1+\chi(-3)$ roots of $s^2+s+1=0$.
-Burnside's lemma gives $|V_q|=(q+2\chi(-3))/3$. Two different values of
+Burnside's lemma gives $|V_q|=\frac{q+2\chi(-3)}{3}$. Two different values of
 $Z$ yield the same parameter exactly when they are negatives. Hence
 \[
- N(q)=\frac{q+2\chi(-3)}3
-       -\frac{|V_q\cap(-V_q)|-\mathbf{1}_{\{0\in V_q\}}}2
+ N(q)=\frac{q+2\chi(-3)}{3}
+       -\frac{|V_q\cap(-V_q)|-\mathbf{1}_{\{0\in V_q\}}}{2}
        =\frac{5q}{18}+O(\sqrt q).
 \]
 Indeed the second fraction counts $S(q)$ together with at most two
@@ -172,7 +172,7 @@ additional unordered pairs $\{z,-z\}$ involving a branch value.
 
 \section{Orbits in a cubic lattice}
 
-Now take $s=u/v$ in lowest terms over $\Q$. With denominator $2uv(u+v)$
+Now take $s=\frac{u}{v}$ in lowest terms over $\Q$. With denominator $2uv(u+v)$
 the numerator of $x$ is $F(u,v)=u^3+2u^2v+uv^2+v^3$. Morton and Raianu observed that
 $F(u,v)=\operatorname N(u+vr^2)$, where $r$ is the real root of $r^3=r+1$.
 Multiplication by $r$ preserves the norm. Each time its orbit meets
@@ -228,7 +228,7 @@ or a prime dividing $a$ splits completely in $K=\Q(r)$.
 The squarefree discriminant $-23$ gives $\mathcal O_K=\Z[r]$.
 If a prime ideal $P$ over $p$ divides
 $\alpha=u+vr^2$ with $u,v$ coprime, then $p\nmid v$.
-In the residue field, $r^2=-u/v$ and $(r^2-1)r=1$.
+In the residue field, $r^2=-\frac{u}{v}$ and $(r^2-1)r=1$.
 Thus $r$ reduces to a uniquely determined element of $\mathbb F_p$.
 Since $r$ generates $\mathcal O_K$, evaluation at this root determines $P$
 and its residue field is $\mathbb F_p$. For each $p\mid a$, the ideal

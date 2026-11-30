@@ -28,7 +28,7 @@ For $d\mid q-1$, the field $\F_q$ admits orthogonal orthomorphisms of
 least indices $1$ and $d$ outside the ten exceptional pairs $(q,d)$
 of Fear and Wanless, as they conjectured. For every prime $p\ge13$,
 blocks of lengths four and five give an orthomorphism of least index
-$(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
+$\frac{p-1}{2}$ orthogonal to $x\mapsto \frac{4x}{3}$.
 \end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -39,7 +39,7 @@ $(p-1)/2$ orthogonal to $x\mapsto 4x/3$.
 A permutation $\theta$ of $F=\F_q$ is an \emph{orthomorphism} if
 $\theta-\id$ permutes $F$. Two orthomorphisms are \emph{orthogonal} if
 their difference permutes $F$. For $\theta(0)=0$, the largest subgroup
-on whose cosets the slope $\theta(x)/x$ is constant is
+on whose cosets the slope $\frac{\theta(x)}{x}$ is constant is
 \[
  \Stab(\theta)=\{w\in F^\times:\theta(wx)=w\theta(x)\text{ for all }x\in F\}.
 \]
@@ -68,7 +68,7 @@ Here $x+y,x+2y,x+3y$ must each take every value once on the graph $y=u(x)$.
 \section{Four projections from two blocks}
 \begin{lemma}\label{blocks}
 For every prime $p\ge13$ there is an orthomorphism of $\F_p$ with
-symmetry group $\{1,-1\}$ orthogonal to $L_{4/3}$.
+symmetry group $\{1,-1\}$ orthogonal to $L_{\frac{4}{3}}$.
 \end{lemma}
 \begin{proof}
 Write $p=5b+4a$, taking $b=1$ if $p\equiv1\pmod4$ and $b=3$ otherwise.
@@ -90,10 +90,10 @@ last block meets the first at zero. Thus $x\mapsto x+ju(x)$ permutes $\F_p$ for 
 
 The reflection $x\mapsto5b-x$ reverses each run of blocks. At the
 boundaries $u=0$, and the interior offsets $i$ and $m-i$ have opposite
-displacements. Moving the origin to $5b/2$ therefore gives an odd
-function $g(x)=u(x+5b/2)$ and conjugates the three permutations to
+displacements. Moving the origin to $\frac{5b}{2}$ therefore gives an odd
+function $g(x)=u(x+\frac{5b}{2})$ and conjugates the three permutations to
 $x\mapsto x+jg(x)$. Now $\theta(x)=2(x+g(x))$ permutes the field, as do
-$\theta(x)-x=x+2g(x)$ and $\theta(x)-4x/3=\tfrac23(x+3g(x))$.
+$\theta(x)-x=x+2g(x)$ and $\theta(x)-\frac{4x}{3}=\frac{2}{3}(x+3g(x))$.
 If $w$ is a symmetry of $\theta$, then $g(wx)=wg(x)$, so $w$ preserves
 $g(\F_p)=\{0,\pm1,\pm2\}$. Both $w$ and $2w$ must lie in
 $\{\pm1,\pm2\}$. Since $p\ge13$, this leaves just $w=\pm1$, and
@@ -113,9 +113,9 @@ $T$ and is orthogonal to at least $k-3$ distinct scalar orthomorphisms.
 \begin{proof}
 To switch from slope $b$ to slope $a$ we need $aH=bH$ and
 $(a-1)H=(b-1)H$. Choose distinct $u,v\in H\setminus\{1\}$ and solve
-$a=ub$, $a-1=v(b-1)$, giving $b=(1-v)/(u-v)$. For each
+$a=ub$, $a-1=v(b-1)$, giving $b=\frac{1-v}{u-v}$. For each
 $e\in H\setminus\{1\}$ the equation $a-s=e(b-s)$ has a unique solution
-$s=(a-eb)/(1-e)$. These $k-1$ slopes are distinct since $a\ne b$,
+$s=\frac{a-eb}{1-e}$. These $k-1$ slopes are distinct since $a\ne b$,
 and $e=u,v$ give $s=0,1$.
 
 Choose $h\notin\{0\}\cup(-H)$ so that the sets $S_t=t(h+H)$,
@@ -146,7 +146,7 @@ of order $1+s+\cdots+s^{n-1}$. Take $a\in F^\times\setminus B$ and
 $c\in B\setminus\{1\}$. The permutation $x\mapsto ax^s$ has symmetry
 group $\F_s^\times$, since $w^s=w$ exactly on $\F_s$. For $t=1,c$
 the $\F_s$-linear map $x\mapsto ax^s-tx$ has trivial kernel since
-$t/a\notin B$. Thus $x\mapsto ax^s$ is an orthomorphism with partner $L_c$.
+$\frac{t}{a}\notin B$. Thus $x\mapsto ax^s$ is an orthomorphism with partner $L_c$.
 
 Suppose first that $q=3d+1$, $d>50$. For odd $q$, take $k=6,r=3$
 in Proposition~\ref{switch}, whose bound is $q>79$. For even

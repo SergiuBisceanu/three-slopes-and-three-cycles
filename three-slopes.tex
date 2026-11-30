@@ -29,7 +29,7 @@
 \begin{document}
 \begin{abstract}
 Suppose $2$ generates $\F_p^\times$ and $f$ is a permutation of this
-group satisfying $f(2x)=f(x)+f(f(x))$. If $f(x)/x$ takes three values,
+group satisfying $f(2x)=f(x)+f(f(x))$. If $\frac{f(x)}{x}$ takes three values,
 its fibres are the three cosets of the cubes. There are at most nine
 three-slope solutions for a given $p$, and exactly nine for $p=33\,297\,109$.
 \end{abstract}
@@ -52,7 +52,7 @@ primitive root. Singh had asked whether the identity was the only odd
 permutation in this setting \cite{Singh}. The example at $197$ gave
 a negative answer \cite{Bisceanu}.
 
-Call $s(x)=f(x)/x$ the \emph{slope} at $x$. Singh showed that with
+Call $s(x)=\frac{f(x)}{x}$ the \emph{slope} at $x$. Singh showed that with
 two slopes, doubling must interchange the two fibres \cite{Three}.
 For three slopes he took the fibres to be the three cosets of the cubes
 and worked out the equations under that assumption. We show that the
@@ -105,7 +105,7 @@ put $S=s(X)$. To each $x\in X$ attach the triple
 Draw the edge $u\to v$ and give it the label $w$. Dividing \eqref{FE}
 by $f(x)$ gives
 \begin{equation}\label{ratio}
-                         \frac vu=h(w),\qquad h(w)=\frac{1+w}{2}.
+                         \frac{v}{u}=h(w),\qquad h(w)=\frac{1+w}{2}.
 \end{equation}
 Thus the edge determines its label, and a loop would have label $1$,
 which does not occur on $X$. Write $m_{uv}$ for the number of inputs
@@ -114,7 +114,7 @@ this fibre three ways, since $x$, $2x$ and $f(x)$ each run through $X$.
 \begin{equation}\label{balance}
  \sum_{v\in S}m_{uv}
   =\sum_{v\in S}m_{vu}
-  =\sum_{\substack{a,b\in S\\ b/a=h(u)}}m_{ab}=N_u.
+  =\sum_{\substack{a,b\in S\\ \frac{b}{a}=h(u)}}m_{ab}=N_u.
 \end{equation}
 In particular the list of vertex counts and the list of label counts
 agree, including their multiplicities. These are equalities of integers.
@@ -126,7 +126,7 @@ Doubling therefore permutes the slopes. If doubling generates $G$ and $f\ne\id$,
 slopes follow a single cycle. Writing $k=|S|$, we have $k\mid q-1$ and
 the fibres are the cosets of $\langle 2^k\rangle$. More generally, for $f(gx)=\alpha f(x)+\beta f(f(x))$
 with $g$ a generator and $\beta\ne0$, the same counting argument works
-on the entire group if each allowed ratio $(\alpha+\beta w)/g$
+on the entire group if each allowed ratio $\frac{\alpha+\beta w}{g}$
 occurs on at most one ordered pair of slopes, including equal pairs.
 With $k$ slopes the fibres are then the cosets of $\langle g^k\rangle$.
 
@@ -219,7 +219,7 @@ three, namely $H,2H,4H$. Finally $-1=(-1)^3\in H$, which proves oddness.
 \section{Evaluating a composition on cosets}\label{calculus}
 
 Return to the two-piece example. If both slopes $a,b$ are squares, the
-equations reduce to $b=T(a)$ and $a=T(b)$, where $T(a)=a(1+a)/2$.
+equations reduce to $b=T(a)$ and $a=T(b)$, where $T(a)=\frac{a(1+a)}{2}$.
 For $a\ne b$, subtraction gives $a+b=-3$, and substitution gives
 $ab=6$. At $p=53$ the roots of $X^2+3X+6$ are $19,31$, both
 nonsquares. Put $a=19$ on the squares and $b=31$ on the nonsquares.
@@ -227,7 +227,7 @@ Already at $x=1$ we get $f(2)=2b=9$ and $f(1)+f(f(1))=a+ba=25$.
 At $197$ both roots are squares and the same calculation uses $a+a^2$.
 To evaluate a composition we need the coset containing $f(x)$.
 
-Take $G=\F_q^\times=\langle g\rangle$, $d\mid q-1$, $n=(q-1)/d$,
+Take $G=\F_q^\times=\langle g\rangle$, $d\mid q-1$, $n=\frac{q-1}{d}$,
 $H=\langle g^d\rangle$, $C_i=g^iH$, and $\zeta=g^n$. Write $f(x)=a_i x$
 on $C_i$ with $a_i\ne0$. Since the kernel of $u\mapsto u^n$ is precisely
 $H$, the action on the cosets is the unique map $\sigma$ with
@@ -243,7 +243,7 @@ A composition of such permutations, their inverses and dilations again
 has a coefficient on each $C_i$. If $U,V$ have coefficients $u_i,v_i$
 and coset actions $\rho,\tau$, then $U\circ V$ has coefficient
 $v_i u_{\tau(i)}$ and coset action $\rho\circ\tau$. The coefficient of
-$U^{-1}$ is $1/u_{\rho^{-1}(i)}$. If $W_1,\ldots,W_m$ are such words,
+$U^{-1}$ is $\frac{1}{u_{\rho^{-1}(i)}}$. If $W_1,\ldots,W_m$ are such words,
 then a polynomial relation $P(x,W_1(x),\ldots,W_m(x))=0$ on $G$ is
 equivalent to the $d$ divisibilities
 \[
@@ -264,12 +264,12 @@ and $f(x)$ in $C_{\sigma(i)}$. Substituting in \eqref{FE} gives
   a_i^n=\zeta^{\sigma(i)-i},\qquad \sigma\in S_d .
 \end{equation}
 Multiplying the first equations gives $\prod_i(1+a_i)=2^d$. For an odd
-solution take $H=\{1,-1\}$. Then $d=(p-1)/2$, the coset test reads
-$a_i^2=4^{\sigma(i)-i}$, and $\prod_i(1+a_i)=2^{(p-1)/2}=-1$.
+solution take $H=\{1,-1\}$. Then $d=\frac{p-1}{2}$, the coset test reads
+$a_i^2=4^{\sigma(i)-i}$, and $\prod_i(1+a_i)=2^{\frac{p-1}{2}}=-1$.
 
 For comparison, in $f(2x)=f(x)+f^{-1}(x)$ the last coefficient on the
-right is $1/a_{\sigma^{-1}(i)}$. On fixed cosets the recurrence is
-Newton's map $N(a)=(a+a^{-1})/2$. The coordinate $(a-1)/(a+1)$
+right is $\frac{1}{a_{\sigma^{-1}(i)}}$. On fixed cosets the recurrence is
+Newton's map $N(a)=\frac{a+a^{-1}}{2}$. The coordinate $\frac{a-1}{a+1}$
 conjugates $N$ to squaring on the projective line. For
 $f(2x)=2f^{\circ2}(x)-4x$ on fixed cosets the recurrence is $a\mapsto
 a^2-2$. Writing $a=z+z^{-1}$ over $\F_{q^2}$ gives the next coefficient
@@ -289,8 +289,8 @@ For $m>1$, $F(F(X))+F(X)-F(2X)$ has degree $m^2$ and vanishes on $G$.
 Return to $H=G^3$ and write $(a,b,c)$ for the slopes in the order
 $H,2H,4H$. Define
 \begin{align*}
-  T(X)&=X(1+X)/2, & P_6(X)&=X^6+5X^5+15X^4+31X^3+56X^2+84X+112,\\
-  M(X)&=-2-1/(X+3), & P_3(X)&=2X^3+7X^2-7X-28 .
+  T(X)&=\frac{X(1+X)}{2}, & P_6(X)&=X^6+5X^5+15X^4+31X^3+56X^2+84X+112,\\
+  M(X)&=-2-\frac{1}{X+3}, & P_3(X)&=2X^3+7X^2-7X-28 .
 \end{align*}
 \begin{theorem}[Exact list]\label{list}
 If $2$ generates $G$ and $3\mid p-1$, every three-slope solution occurs
@@ -307,8 +307,8 @@ i\mapsto i-1 & P_3(a)=0 & (a,M(a),M^{\circ2}(a)) & a,b,c\in4H
 For $\sigma=\id$ the equations are exactly $b=T(a),c=T(b),a=T(c)$.
 Expansion gives $128(T^{\circ3}(a)-a)=a(a-1)P_6(a)$.
 For the forward shift $\sigma(i)=i+1$, equation \eqref{word} instead
-gives $1/a_{i+1}-1=2(1/a_i-1)$. Going round three times forces
-$7(1/a_i-1)=0$. The prime $7$ does not have primitive root $2$.
+gives $\frac{1}{a_{i+1}}-1=2\left(\frac{1}{a_i}-1\right)$. Going round three times forces
+$7\left(\frac{1}{a_i}-1\right)=0$. The prime $7$ does not have primitive root $2$.
 
 For the backward shift, keep the scalar $2$ as a nonzero parameter
 $\lambda$. The equations become
@@ -316,12 +316,12 @@ $\lambda$. The equations become
        \lambda b=a(1+c),\qquad \lambda c=b(1+a),\qquad \lambda a=c(1+b).
 \end{equation}
 Subtracting the second from the first gives $(\lambda+a)(b-c)=a-b$.
-Put $y=(a-b)/(b-c)$. Since $c-a=-(1+y)(b-c)$, cycling $a,b,c$ sends
-$y$ to $r(y)=-1/(1+y)$. Thus
+Put $y=\frac{a-b}{b-c}$. Since $c-a=-(1+y)(b-c)$, cycling $a,b,c$ sends
+$y$ to $r(y)=-\frac{1}{1+y}$. Thus
 \[
  (\lambda+a,\lambda+b,\lambda+c)
    =\bigl(y,r(y),r^{\circ2}(y)\bigr)
-   =\left(y,-\frac1{1+y},-\frac{1+y}{y}\right).
+   =\left(y,-\frac{1}{1+y},-\frac{1+y}{y}\right).
 \]
 Conversely $y-r(y)=y\bigl(r(y)-r^{\circ2}(y)\bigr)$, and $r$ has
 order three. Hence any such triple of distinct finite entries satisfies
@@ -329,7 +329,7 @@ the three subtracted equations. The residuals in \eqref{back} are equal,
 so it suffices to set the first one to zero. Multiplying
 $\lambda b-a(1+c)$ by $y(y+1)$ gives
 \[
- \lambda\big(y^3-u y^2-(u+3)y-1\big),\qquad u=2\lambda-1-1/\lambda .
+ \lambda\big(y^3-u y^2-(u+3)y-1\big),\qquad u=2\lambda-1-\frac{1}{\lambda} .
 \]
 Thus the one remaining equation has the polynomial form of Shanks's
 simplest cubics \cite{Shanks}. For $\lambda=2$ the shift $y=a+2$ gives
@@ -338,9 +338,9 @@ The possible poles $-2,-3$ give $P_3(-2)=-2$ and $P_3(-3)=2$.
 
 Finally rotate the indices of a transposition to fix $0$. The equations
 are $b=T(a)$, $2c=b(1+c)$ and $2a=c(1+b)$. In particular $b\ne2$.
-Substitution of $c=b/(2-b)$ gives $a(a-1)(a^2+7a+14)=0$.
+Substitution of $c=\frac{b}{2-b}$ gives $a(a-1)(a^2+7a+14)=0$.
 For a distinct triple put $v=-a-3$. The quadratic gives $v^2-v+2=0$,
-hence $v^3=-v-2=a+1$. Now $a$ is a cube, so $b=a(a+1)/2$ lies in $4H$.
+hence $v^3=-v-2=a+1$. Now $a$ is a cube, so $b=\frac{a(a+1)}{2}$ lies in $4H$.
 But the image of $C_1$ must be $C_2$, which requires $b\in2H$.
 
 Each row of the table gives a solution by \eqref{word}, and $f(1)=a$
@@ -351,7 +351,7 @@ second. This proves Theorems~\ref{main} and~\ref{list}.
 \end{proof}
 
 \smallskip\noindent\emph{The cubic field.}
-At $\lambda=2$ the parameter is $u=5/2$. With $\theta=-2a-2$
+At $\lambda=2$ the parameter is $u=\frac{5}{2}$. With $\theta=-2a-2$
 the integral model is $\theta^3-\theta^2-30\theta+64=0$. This
 identifies the cyclic cubic field of conductor $91$ and discriminant
 $91^2$ listed as $3.3.8281.1$ in the LMFDB \cite{LMFDB}.
@@ -368,7 +368,7 @@ construction used for two-term dilogarithm identities in \cite{Rogers}.
 
 The conductor also gives a congruence test for splitting. The field is
 a degree-three subfield of $\Q(\zeta_{91})$. The subgroup
-fixing it has order $\varphi(91)/3=24$. It contains $-1$ because the
+fixing it has order $\frac{\varphi(91)}{3}=24$. It contains $-1$ because the
 field is totally real, and the class of $2$ because this prime splits. The order of $2$ modulo $91$ is $\operatorname{lcm}(3,12)=12$,
 and its powers modulo $7$ are $1,2,4$. Thus the subgroup is $\langle-1,2\rangle$. For $p\nmid 2\cdot91$
 the polynomial $P_3$ splits completely modulo $p$ precisely when
@@ -376,7 +376,7 @@ $p\equiv\pm2^j\pmod{91}$ for some $j$. To obtain a solution of
 \eqref{FE} we still need all three roots in $4H$ (Section~\ref{density}).
 
 The same cubic occurs with a variable parameter in quadratic dynamics.
-Indeed $X\mapsto X/2+1/4$ conjugates $T$ to $Y\mapsto Y^2+3/16$.
+Indeed $X\mapsto \frac{X}{2}+\frac{1}{4}$ conjugates $T$ to $Y\mapsto Y^2+\frac{3}{16}$.
 For the family $Y^2+c$, Morton and Raianu ask when the period-three
 polynomial can split completely modulo an odd prime \cite[after Theorem~15]{MR}.
 In \href{https://github.com/SergiuBisceanu/three-slopes-and-three-cycles/blob/main/two-quadratic-three-cycles.pdf}{\emph{Two quadratic three-cycles over a finite field}} we use two fibres of the Shanks polynomial,
@@ -401,7 +401,7 @@ still a cube, so the three-coset construction gives an odd map. On
 the backward branch $abc=14$ by Vieta, since cycling the indices
 exhibits the three distinct entries as the three roots of $P_3$.
 It follows that $f^{\circ3}(x)=14x$. At $p=6469$ the order of $14$ is
-$2156=(p-1)/3$, so $f$ is a single cycle on the nonzero elements.
+$2156=\frac{p-1}{3}$, so $f$ is a single cycle on the nonzero elements.
 The identity $(\id+f)\circ f=f\circ(x\mapsto2x)$ shows that $\id+f$
 is conjugate to doubling and is a single cycle there as well. Bors and Wang study complete mappings with these
 prescribed cycle types \cite{Complete}.
@@ -417,10 +417,10 @@ H:& (8\,793\,371,\ 18\,343\,298,\ 28\,409\,400),\\
 The coset and primitive-root tests only require powers of these nine
 entries and of $2$. Trial division verifies primality, and
 $p_0-1=2^2\cdot3\cdot13\cdot461\cdot463$. The five powers
-$2^{(p_0-1)/\ell}$ for these prime divisors, in order, are
+$2^{\frac{p_0-1}{\ell}}$ for these prime divisors, in order, are
 $33\,297\,108$, $6\,503\,861$, $17\,839\,099$, $8\,246\,379$,
 $26\,452\,566$ modulo $p_0$. Raising each entry in the first two triples
-to $(p_0-1)/3$ gives $1$. The last triple gives $4^{(p_0-1)/3}=
+to $\frac{p_0-1}{3}$ gives $1$. The last triple gives $4^{\frac{p_0-1}{3}}=
 26\,793\,247$. Equation \eqref{word} verifies all nine maps by rotation.
 
 \section{What the primitive-root hypothesis buys}
@@ -476,9 +476,9 @@ roots of $P_3$ lie in $4H$.
 \begin{theorem}\label{freq}
 Among all rational primes, the set with $p\equiv1\pmod3$, $2$ a
 noncube, and all three backward-shift solutions on the cubic cosets
-has natural density $1/243$. The set with the same first two conditions
+has natural density $\frac{1}{243}$. The set with the same first two conditions
 and all nine solutions on those cosets has natural density
-$1/1\,062\,882$.
+$\frac{1}{1\,062\,882}$.
 \end{theorem}
 
 Let $K_3,K_6$ be the splitting fields of $P_3,P_6$ over $\Q$. Write
@@ -508,7 +508,7 @@ distinct nonzero roots there and their leading coefficients are units,
 so $p_0$ is unramified. It follows that $[E(\sqrt[3]{2}):E]=3$.
 Among the primes splitting completely in $E$ we must therefore remove
 those splitting completely in $E(\sqrt[3]{2})$. By Chebotarev
-\cite{Chebotarev} this leaves density $2/(3[E:\Q])$.
+\cite{Chebotarev} this leaves density $\frac{2}{3[E:\Q]}$.
 
 To compute the degrees, start with the two splitting fields. The polynomial $P_3$ is Eisenstein at $7$,
 and its discriminant is $91^2$, so $K_3$ is cyclic of degree three.
@@ -556,7 +556,7 @@ $2v+2w=2u+2w=0$ in $\F_3$. This leaves at most one independent
 relation. Vieta supplies it, since
 \[
               \frac{\prod_i\alpha_i}{\prod_j\beta_j}
-                       =\frac{112}{14/4^3}=8^3 .
+                       =\frac{112}{\frac{14}{4^3}}=8^3 .
 \]
 The Kummer rank is eight, so $[L:B]=3^8$. Substitution of $[L_3:\Q]=162$
 and $[L:\Q]=708\,588$ gives the two densities.
@@ -579,7 +579,7 @@ coset in Corollary~\ref{nonprimitive} allows three choices for the
 initial slope.
 
 \begin{corollary}\label{manymaps}
-For each $n\ge1$ a set of primes of density at least $1/(243\cdot2^{5n})$ admits at
+For each $n\ge1$ a set of primes of density at least $\frac{1}{243\cdot2^{5n}}$ admits at
 least $3^{2^n}$ odd solutions of \eqref{FE} with the same three slopes
 from the Shanks cubic. Consequently the mean number of odd three-slope
 solutions over all primes $p\le X$ tends to infinity as $X\to\infty$.
@@ -589,7 +589,7 @@ Adjoin to $L_3$ the $2^{n+1}$st roots of unity and all $2^n$th roots
 of $2$ and of the three slopes $a_j=4\beta_j$. The resulting Galois
 extension $W/\Q$ has $[W:L_3]$ a power of two. Since
 $[L_3(\sqrt[3]{2}):L_3]=3$, the primes splitting completely in $W$
-and failing to split in $W(\sqrt[3]{2})$ have density $2/(3[W:\Q])$.
+and failing to split in $W(\sqrt[3]{2})$ have density $\frac{2}{3[W:\Q]}$.
 Discard the finitely many primes of bad reduction. At the remaining
 primes $2$ is a noncube and the three $a_j$ lie in $4G^3$. The subgroup
 $V=\langle-1,2,a_1,a_2,a_3\rangle$ lies in $G^{2^n}$ and has index
@@ -601,7 +601,7 @@ their coset tests. Since $-1\in V\cap G^3$, it also preserves oddness.
 The cyclotomic step has degree at most $2^n$ and the four radicals add
 a factor at most $2^{4n}$. Hence $[W:\Q]\le162\cdot2^{5n}$. For
 each fixed $n$ the lower limit of the mean is at least
-$3^{2^n}/(243\cdot2^{5n})$. Letting $n$ grow proves the assertion.
+$\frac{3^{2^n}}{243\cdot2^{5n}}$. Letting $n$ grow proves the assertion.
 \end{proof}
 
 \section{What is lost on forgetting the order?}\label{geometry}
@@ -611,7 +611,7 @@ $(x_0,x_1,x_2)$ and an unknown permutation $\sigma$. Before imposing the
 finite-field coset tests, the six branches have equations
 $x_i(1+x_{\sigma(i)})=2x_{i+1}$. On the torus, where all three entries
 are nonzero, solving for the relabelled entries gives
-$v_i=2x_{i+1}/x_i-1$. To ask whether the $v_i$ are a reordering of the
+$v_i=\frac{2x_{i+1}}{x_i}-1$. To ask whether the $v_i$ are a reordering of the
 $x_i$ is to compare the two monic polynomials with these root lists.
 Clearing denominators lets us see exactly which extra points appear
 when a coordinate vanishes. The same calculation works with $d$ coordinates.
@@ -647,7 +647,7 @@ already on every original branch.
 Fix a prime ideal $\mathrm p$ of $R$ and work in the fraction field
 of $R/\mathrm p$. If $t\ne0$, the coefficients of \eqref{orbitpoly}
 vanish precisely when division by $t$ gives equal monic polynomials with root
-lists $(v_i)$ and $(x_i)$, now with $v_i=\lambda x_{i+1}/x_i-1$.
+lists $(v_i)$ and $(x_i)$, now with $v_i=\frac{\lambda x_{i+1}}{x_i}-1$.
 Equality of the multisets is equivalent to $v_i=x_{\sigma(i)}$ for some
 $\sigma$, including when entries coincide.
 
@@ -681,7 +681,7 @@ over $\F_2$, where the sets of rational points coincide.
 Over $\overline{\Q}$ the union of the original six systems has exactly
 $17$ points. On the torus a repeated coordinate can be rotated into
 the form $(a,a,b)$. If $b\ne a$, the transformed list
-$(1,2b/a-1,2a/b-1)$ contains precisely one $1$. Equality of the
+$\left(1,\frac{2b}{a}-1,\frac{2a}{b}-1\right)$ contains precisely one $1$. Equality of the
 multisets forces $b=1$ and $2a-1=a$, a contradiction. On the diagonal
 there is just $(1,1,1)$. All other torus points have a unique relabelling.
 The elimination in the proof of Theorem~\ref{list}, before its
@@ -737,7 +737,6 @@ Lemma~\ref{balancelemma} no longer determines the next slope. If $2$ is
 a primitive root and $f$ has exactly four slopes, must their fibres be
 the four cosets of the fourth powers?
 
-\clearpage
 \begin{thebibliography}{99}
 \bibitem{Singh} A. Singh, \emph{A functional equation on
 $\mathbf Z/p\mathbf Z$}, MathOverflow, 5 December 2025.

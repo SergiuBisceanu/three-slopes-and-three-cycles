@@ -59,7 +59,7 @@ private theorem stabilizer_frobenius (s : ℕ) (hs : 0 < s) (a : Kˣ) :
     ring
 
 /-- Over a field of size `s^n` with `s = p^e > 2` and `n ≥ 2`, a twisted
-Frobenius admits a scalar orthogonal partner and has exact index `(s^n-1)/(s-1)`. -/
+Frobenius admits a scalar orthogonal partner and has exact index $\frac{s^n-1}{s-1}$. -/
 theorem hasIndexPartner_frobenius (K : Type*) [Field K] [Finite K]
     (p e n : ℕ) [Fact p.Prime] [CharP K p] (hs : 2 < p ^ e) (hn : 2 ≤ n)
     (hq : Nat.card K = (p ^ e) ^ n) :

@@ -170,7 +170,7 @@ def check_galois_data():
     assert trim(factored, 41) == trim(P6, 41)
     assert all(evaluate(cubic, x) % 41 for x in range(41))
 
-    # T^3(X)-X = X(X-1)P6(X)/128 certifies two three-cycles in char 0.
+    # $T^{\circ 3}(X)-X=\frac{X(X-1)P_6(X)}{128}$ certifies two three-cycles in char 0.
     for i in range(9):
         y = Fraction(i)
         for _ in range(3):
@@ -201,7 +201,7 @@ def check_kummer_data():
             all_rows.append(i + j + k)
     assert rank_mod_3(all_rows) == 8
     assert rank_mod_3(rotations(residues[2])) == 3
-    # The norm relation prod(alpha)/prod(beta) supplies the matching upper bound.
+    # The norm relation $\frac{\prod_i\alpha_i}{\prod_j\beta_j}$ supplies the matching upper bound.
     assert Fraction(P6[0], P6[-1]) / Fraction(-P3[0], P3[-1] * 4**3) == 8**3
 
 
@@ -235,4 +235,4 @@ if __name__ == "__main__":
     assert Fraction(2, 3 * 108 * 3**8) == Fraction(1, 1_062_882)
     print("Verified cubic field model, discriminants, and P6 Galois cycle data.")
     print("Verified cubic-residue ranks 3 and 8 at 1237, and split witnesses.")
-    print("Backward sector density 1/243. Joint density 1/1062882.")
+    print(r"Backward sector density \frac{1}{243}. Joint density \frac{1}{1062882}.")
