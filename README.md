@@ -40,5 +40,3 @@ lake build
 ```
 
 The build verifies that every public theorem in the formalization uses only Lean's three standard axioms. Run `make check` for the finite computations (Python 3.9 or later), and `make papers` to typeset the papers with Tectonic.
-
-The marginal ☡ marks a principal result. The typography draws on [Arun Debray's algebraic geometry notes](https://adebray.github.io/lecture_notes/m390c_AGnotes.pdf) and [Ravi Vakil's *The Rising Sea*](https://math.stanford.edu/~vakil/216blog/FOAGnov1817public.pdf).
