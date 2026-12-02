@@ -44,9 +44,10 @@ its roots form the cycles $(4,27,15)$ and $(6,18,16)$ \cite[Table~2]{MR}.
 For $c=0$ in $\mathbb F_7$ the sextic becomes $\frac{x^7-1}{x-1}=(x-1)^6$.
 Its only root is a fixed point.
 
-Our starting example was $f(2x)=f(x)+f(f(x))$. Write $u(x)=\frac{f(x)}{x}$.
-At points where $u(f(x))=u(x)$, doubling sends $u$ to $\frac{u(1+u)}{2}$.
-In odd characteristic, $z=\frac{u}{2}+\frac{1}{4}$ turns this into $z\mapsto z^2+\frac{3}{16}$.
+We came to the question through the equation $f(2x)=f(x)+f(f(x))$.
+If the slope $u=\frac{f(x)}{x}$ is the same at $x$ and $f(x)$, the slope at $2x$
+is $\frac{u(1+u)}{2}$. In odd characteristic the change $z=\frac{u}{2}+\frac{1}{4}$
+gives $z\mapsto z^2+\frac{3}{16}$. Here we let the constant vary.
 
 \section{Complete splitting}
 \principalresult
@@ -97,9 +98,9 @@ branch values satisfy $z^2+z+7=0$ and coincide in characteristic three.
 At $z=0$ the two fibres themselves coincide.
 \end{proof}
 
-Over a prime field we may lift $s$ to an integer and use the same formulas
-over $\Q$. This lifts $c$ to a rational parameter with a rational three-cycle,
-since $s^2+s+1$ has no rational zero.
+For a point with parameter $s\in\mathbb F_p\setminus\{0,-1\}$, lift $s$ to an
+integer and use the same formulas over $\Q$. This gives a rational lift of $c$.
+The lifted orbit has three distinct points because $s^2+s+1$ has no rational zero.
 
 \newpage
 \begin{proof}[Proof of Theorem~\ref{split}]
