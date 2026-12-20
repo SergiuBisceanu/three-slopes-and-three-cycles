@@ -40,3 +40,5 @@ lake build
 ```
 
 The build verifies that every public theorem in the formalization uses only Lean's three standard axioms. Run `make check` for the finite computations (Python 3.9 or later), and `make papers` to typeset the papers with Tectonic.
+
+The Lean certificates are produced by LLMs.
