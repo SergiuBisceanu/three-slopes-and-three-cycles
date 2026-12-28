@@ -175,22 +175,43 @@ ratio to be $t^{-2}$ or $t^{-1}$.
 \begin{samepage}
 If $t,t^{-1},t^2$ occur, only $A\to C$ has ratio $t^2$. Give it
 weight $m>0$, and give $A\to B$ and $B\to C$ weights $x,z\ge0$.
-Balance at $A$ and $C$ gives the reverse weights.
+Balance at $A$ and $C$ gives the two reverse weights in red on the left.
 \[
-\begin{tikzpicture}[>=stealth,baseline=-.7ex,font=\small]
-\node (a) at (0,0) {$A$}; \node (b) at (2.3,0) {$B$}; \node (c) at (4.6,0) {$C$};
-\draw[->] (a) to[bend left=21] node[above] {$x$} (b);
-\draw[->] (b) to[bend left=21] node[above] {$z$} (c);
-\draw[->] (b) to[bend left=21] node[below] {$x+m$} (a);
-\draw[->] (c) to[bend left=21] node[below] {$z+m$} (b);
-\draw[->] (a) to[bend left=45] node[above] {$m$} (c);
+\begin{tikzpicture}[>=stealth,baseline=-.7ex,font=\small,
+ line width=.7pt,line cap=round,
+ point/.style={circle,fill=black!90,inner sep=1.8pt,outer sep=.7pt},
+ reverse/.style={->,draw=foliored,text=foliored},
+ every node/.style={inner sep=2pt}]
+% Same vertices in both cases. Read the arrows right-to-left for the
+% inverse ratios. The labels on the arcs are multiplicities.
+\foreach \shift in {0,6.65}{
+ \begin{scope}[shift={(\shift,0)}]
+  \foreach \x/\letter in {0/A,2/B,4/C}{
+   \node[point] (\letter) at (\x,0) {};
+   \node[below=4pt] at (\x,0) {$\letter$};}
+  \ifdim\shift pt=0pt
+   \draw[->] (A) to[bend left=22] node[above] {$x$} (B);
+   \draw[->] (B) to[bend left=22] node[above] {$z$} (C);
+   \draw[reverse] (B) to[bend left=22] node[below] {$x+m$} (A);
+   \draw[reverse] (C) to[bend left=22] node[below] {$z+m$} (B);
+   \draw[->] (A) .. controls (.48,1.09) and (3.52,1.09) ..
+     node[above] {$m$} (C);
+  \else
+   \draw[->] (A)--node[above] {$x$} (B);
+   \draw[->] (B)--node[above] {$x$} (C);
+   \draw[->] (A) .. controls (.48,1.09) and (3.52,1.09) ..
+     node[above] {$z$} (C);
+   \draw[reverse] (C) .. controls (3.27,-.83) and (.73,-.83) ..
+     node[below] {$x+z$} (A);
+  \fi
+ \end{scope}}
 \end{tikzpicture}
 \]
 \end{samepage}
 The label for $t^{-1}$ occurs $x+z+2m$ times. The largest vertex
 multiplicity is $x+z+m$. This contradicts \eqref{balance}.
 
-If $t,t^2,t^{-2}$ occur, all four allowable edges must be used. Their
+If $t,t^2,t^{-2}$ occur, all four edges on the right must be used. Their
 weights on $AB,BC,AC,CA$ are $x,x,z,x+z$, respectively, with $x,z>0$.
 The vertices $A,B,C$ have multiplicities $x+z,x,x+z$. The ratios
 $t,t^2,t^{-2}$ have multiplicities $2x,z,x+z$. Comparing these lists
