@@ -52,11 +52,10 @@ primitive root. Singh had asked whether the identity was the only odd
 permutation in this setting \cite{Singh}. The example at $197$ gave
 a negative answer \cite{Bisceanu}.
 
-Call $s(x)=\frac{f(x)}{x}$ the \emph{slope} at $x$. Singh showed that with
-two slopes, doubling must interchange the two fibres \cite{Three}.
-For three slopes he took the fibres to be the three cosets of the cubes
-and worked out the equations under that assumption. We show that the
-functional equation itself forces this choice.
+Call $s(x)=\frac{f(x)}{x}$ the \emph{slope} at $x$. Singh showed that doubling interchanges the fibres when there are two
+slopes \cite{Three}. For three slopes he derived the equations on the
+assumption that the fibres are the cosets of the cubes. We prove that
+the functional equation forces precisely this partition.
 
 \principalresult
 \begin{theorem}\label{main}
@@ -83,9 +82,9 @@ solutions over all primes tends to infinity (Corollary~\ref{manymaps}).
 Each of the six permutations of the three cosets gives a system of
 equations for the slopes. Singh asked whether equating the elementary
 symmetric polynomials gives the same radical ideal as taking the union
-of these six systems \cite{MSE}. Try $(1,0,0)$ in odd characteristic.
-The symmetric equations vanish there, while in each original system one
-zero forces the next coordinate to vanish. The extra points make up the
+of these six systems \cite{MSE}. The point $(1,0,0)$ separates the two ideals in odd
+characteristic. It satisfies the symmetric equations, whereas in each
+original system a zero forces the next coordinate to vanish. The extra points make up the
 three coordinate axes with the origin removed (Theorem~\ref{boundary}).
 Over $\overline{\Q}$ the original union has seventeen points. At
 $(1,1,1)$ its reduced ideal, the symmetric ideal and the product of the six
@@ -116,8 +115,8 @@ this fibre three ways, since $x$, $2x$ and $f(x)$ each run through $X$.
   =\sum_{v\in S}m_{vu}
   =\sum_{\substack{a,b\in S\\ \frac{b}{a}=h(u)}}m_{ab}=N_u.
 \end{equation}
-Thus the label $u$ occurs exactly as often as an edge starts at $u$.
-We shall compare these multiplicities as ordinary integers.
+In particular, the total weight of edges labelled $u$ equals the
+total weight of edges leaving $u$. These are equalities of integers.
 
 Suppose each ratio in $h(S)$ occurs on at most one ordered pair of slopes.
 Then there are at most $|S|$ edges. By \eqref{balance} each vertex has
@@ -142,8 +141,8 @@ through three vertices, the slopes are $a,at,at^2$, where $t$ is the
 common ratio. Otherwise they run in opposite directions between two
 vertices. Then $t^2=1$, and the absence of loops gives $t=-1$.
 
-\smallskip\noindent\emph{An opposite pair outside a geometric progression.}
-Write $S=\{a,-a,c\}$. The only repeated ratio is $-1$, whose label is
+Suppose first that the slopes do not form a geometric progression.
+Then $S=\{a,-a,c\}$ and the only repeated ratio is $-1$, with label
 $-3$ by \eqref{ratio}. Each of the other two labels occurs on just one
 edge. Hence all four edges are used. Two join $a$ and $-a$ in both
 directions, and the other two enter and leave $c$ with a common weight $z$.
@@ -159,8 +158,8 @@ fibre has slope $a=-3$. The other labels, $3$ and $c$, label the
 reciprocal edges between $a$ and $c$. Consequently $h(3)h(c)=1$,
 which gives $c=0$.
 
-\smallskip\noindent\emph{A geometric progression.}
-Put $A=a$, $B=at$, $C=at^2$. The order of $t$ is at least three. At
+It remains to consider a geometric progression. Write $A=a$, $B=at$,
+$C=at^2$. The order of $t$ is at least three. At
 order three only two nontrivial ratios are available. At order four
 the ratios must be $-1,t,-t$, so the slopes are $-3,2t-1,-2t-1$.
 Since $C=-A$, two of these sum to zero. This forces $t=\pm2$ and
@@ -227,8 +226,8 @@ Now take $x$ of slope $4$. Its edge is $4\to9$ with label $9$, so
 $s(2x)=9$ and $s(f(x))=9$. But $f(x)=4x$. Doubling $2x$ would
 therefore give the loop $9\to9$.
 
-Each slope therefore has a unique successor. Every slope occurs as a
-successor, and a permutation of three slopes without a fixed point is a 3-cycle.
+Each slope thus has a unique successor. Since every slope occurs as a
+successor and loops are excluded, the three slopes form a single cycle.
 \end{proof}
 
 For a primitive root $2$, a single fixed point would force $f=\id$.
@@ -245,8 +244,8 @@ For $a\ne b$, subtraction gives $a+b=-3$, and substitution gives
 $ab=6$. At $p=53$ the roots of $X^2+3X+6$ are $19,31$, both
 nonsquares. Put $a=19$ on the squares and $b=31$ on the nonsquares.
 Already at $x=1$ we get $f(2)=2b=9$ and $f(1)+f(f(1))=a+ba=25$.
-At $197$ both roots are squares and the same calculation uses $a+a^2$.
-To evaluate a composition we need the coset containing $f(x)$.
+At $197$ both roots are squares, so the corresponding sum is $a+a^2$.
+The coset of $f(x)$ determines which multiplier to use in $f(f(x))$.
 
 Take $G=\F_q^\times=\langle g\rangle$, $d\mid q-1$, $n=\frac{q-1}{d}$,
 $H=\langle g^d\rangle$, $C_i=g^iH$, and $\zeta=g^n$. Write $f(x)=a_i x$
@@ -371,8 +370,7 @@ there are at most six initial roots in the first row and three in the
 second. This proves Theorems~\ref{main} and~\ref{list}.
 \end{proof}
 
-\smallskip\noindent\emph{The cubic field.}
-At $\lambda=2$ the parameter is $u=\frac{5}{2}$. With $\theta=-2a-2$
+For $\lambda=2$ the cubic has parameter $u=\frac{5}{2}$. With $\theta=-2a-2$
 the integral model is $\theta^3-\theta^2-30\theta+64=0$. This
 identifies the cyclic cubic field of conductor $91$ and discriminant
 $91^2$ listed as $3.3.8281.1$ in the LMFDB \cite{LMFDB}.
@@ -405,9 +403,9 @@ at parameters $z-1$ and $-z-1$, where $z^2=-4c-7$. Complete splitting
 for some $c$ occurs exactly when $p\notin\{3,5,11,17\}$. Six
 \emph{distinct} roots require the further exclusion of $7,13,19,41$.
 
-\smallskip\noindent\emph{The first examples.}
-These are all the primes up to $16\,747$ for which $2$ is a primitive
-root and a three-slope solution exists. Triples are listed up to rotation. Each row can be checked directly in \eqref{word}.
+The table lists every prime up to $16\,747$ for which $2$ is a primitive
+root and a three-slope solution exists. Each triple represents its three
+rotations and can be checked directly in \eqref{word}.
 \[
 \begin{array}{rcl}
 p&\sigma(i)&(a,b,c)\\ \hline
@@ -444,7 +442,7 @@ $26\,452\,566$ modulo $p_0$. Raising each entry in the first two triples
 to $\frac{p_0-1}{3}$ gives $1$. The last triple gives $4^{\frac{p_0-1}{3}}=
 26\,793\,247$. Equation \eqref{word} verifies all nine maps by rotation.
 
-\section{What the primitive-root hypothesis buys}
+\section{The slope partition on several doubling orbits}
 
 Lemma~\ref{balancelemma} only uses \eqref{ratio} and the fact that
 doubling and $f$ each permute $X$. When doubling has several orbits,
@@ -625,14 +623,15 @@ each fixed $n$ the lower limit of the mean is at least
 $\frac{3^{2^n}}{243\cdot2^{5n}}$. Letting $n$ grow proves the assertion.
 \end{proof}
 
-\section{What is lost on forgetting the order?}\label{geometry}
+\section{The boundary of the symmetric equations}\label{geometry}
 
 Singh asked whether one can eliminate $\sigma$ from the six systems
 $x_i(1+x_{\sigma(i)})=2x_{i+1}$ before imposing the coset tests.
 When every $x_i$ is nonzero, the equations prescribe the three values
 $v_i=\frac{2x_{i+1}}{x_i}-1$. These are the $x_i$ in some order precisely
-when the two monic polynomials with these roots agree. What happens
-when we clear denominators? We can do the calculation for $d$ coordinates.
+when the two monic polynomials with these roots agree. Clearing
+denominators admits extra solutions with adjacent zero coordinates.
+The same calculation works in $d$ variables.
 
 Let $R=k[x_0,\ldots,x_{d-1}]$, $d\ge2$, with indices modulo $d$. For
 $\lambda\in k$ and $\sigma\in S_d$ put
@@ -679,9 +678,8 @@ For equality of ideals, invert $t\prod_{i<j}(x_i-x_j)$ and work modulo
 $J$. For every $i$, evaluation at $v_i$ gives $\prod_j(v_i-x_j)=0$.
 The factors generate pairwise comaximal ideals. Applying the Chinese
 remainder theorem for each $i$ splits the ring into factors with
-$v_i=x_{j(i)}$. A choice of $j$ that omits $\ell$ gives the zero ring:
-evaluation of the common monic polynomial at $x_\ell$ would make
-a product of units zero. Only permutations survive, and on every such
+$v_i=x_{j(i)}$. If $j$ omits $\ell$, evaluating the common monic polynomial at
+$x_\ell$ makes a product of units zero, so that factor is the zero ring. Only permutations survive, and on every such
 branch the coefficient identity already holds. Hence $J=\bigcap I_\sigma$
 after localization. Distinct branches are comaximal, so the intersection
 is also their product.
@@ -695,7 +693,6 @@ $t[(Z+1)^3-\prod_i(Z-x_i)]$. Its geometric zero set is the three
 coordinate planes together with $(1,1,1)$. The radicals differ even
 over $\F_2$, where the sets of rational points coincide.
 
-\smallskip\noindent\emph{Counting the points.}
 Over $\overline{\Q}$ the union of the original six systems has exactly
 $17$ points. On the torus a repeated coordinate can be rotated into
 the form $(a,a,b)$. If $b\ne a$, the transformed list
@@ -736,9 +733,8 @@ terms of these generators are $e_j(LY)-e_j(Y)$. Their joint vanishing
 over $\overline{\Q}$ would give $LY=P_\sigma Y$ for some $\sigma$.
 The same determinants imply $Y=0$. These three homogeneous forms
 therefore constitute a regular sequence in $\Q[Y_0,Y_1,Y_2]$.
-They generate the associated graded ideal as well: successively
-quotient by each generator, whose initial form is a nonzerodivisor
-modulo the preceding ones. The Hilbert series is
+They also generate the associated graded ideal, since at each step
+the initial form is a nonzerodivisor modulo the preceding ones. The Hilbert series is
 $(1+z)(1+z+z^2)=1+2z+2z^2+z^3$, giving the assertions.
 \end{proof}
 

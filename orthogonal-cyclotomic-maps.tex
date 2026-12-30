@@ -24,9 +24,9 @@
 \hypersetup{pdfauthor={Sergiu Alexandru Bîsceanu}}
 \begin{document}
 \begin{abstract}
-For $d\mid q-1$, the field $\F_q$ admits orthogonal orthomorphisms of
-least indices $1$ and $d$ outside the ten exceptional pairs $(q,d)$
-of Fear and Wanless, as they conjectured. For every prime $p\ge13$,
+For $d\mid q-1$, the field $\F_q$ admits orthogonal orthomorphisms
+of least indices $1$ and $d$ exactly when $(q,d)$ avoids the ten
+exceptions of Fear and Wanless, as they conjectured. For every prime $p\ge13$,
 blocks of lengths four and five give an orthomorphism of least index
 $\frac{p-1}{2}$ orthogonal to $x\mapsto \frac{4x}{3}$.
 \end{abstract}
@@ -57,15 +57,17 @@ orthomorphism exactly when $(q,d)$ lies outside the list
 \end{theorem}
 
 Fear and Wanless, pursuing a question of Evans \cite[Problem~27]{Evans},
-proved the ten exclusions and conjectured that these were all. Their
+proved that the ten listed pairs are impossible and conjectured that
+the list is complete. Their
 Theorem~11 left two families open for $d>50$, namely $q=3d+1$ and
 $q=2d+1\equiv3\pmod4$ \cite{FW}.
 
-For $q=2d+1$ we need the symmetry group $\{1,-1\}$. We look for an
+For $q=2d+1$ the symmetry group must be $\{1,-1\}$. Over prime fields of order at least $13$ we seek an
 odd function $g$ for which $x+g(x)$, $x+2g(x)$ and $x+3g(x)$ each
-take every value once. Then $\theta(x)=2(x+g(x))$ will have $L_{\frac{4}{3}}$
-as a partner. We construct $g$ in blocks. Cavenagh and Wanless used
-blocks for transversals of cyclic addition tables \cite{CW}.
+take every value once. These three permutations give, up to scalar factors, $\theta(x)=2(x+g(x))$,
+$\theta-\id$ and $\theta-L_{\frac{4}{3}}$. We construct $g$ in blocks,
+a device used by Cavenagh and Wanless for transversals of cyclic
+addition tables \cite{CW}.
 
 \section{Four projections from two blocks}
 \begin{lemma}\label{blocks}
@@ -106,8 +108,9 @@ oddness gives both.
 \section{Prescribing the multiplicative symmetries}
 Fear and Wanless's Lemma~7 switches slopes on pairs $\{x,-x\}$.
 Here we change the slope on translates of a multiplicative subgroup $H$.
-A symmetry has to permute the centres of these translates. We shall
-choose the centres to form a single coset of the prescribed group.
+The key is that each point where the slope changes determines the
+centre of its piece. Every symmetry must therefore permute the centres,
+which we choose to form a single coset of the prescribed group.
 \begin{proposition}\label{switch}
 Let $H,T\subset F^\times$ be subgroups of orders $k\ge4$ and $r$.
 If $q>1+k+(r-1)k^2$, some orthomorphism of $F$ has symmetry group
@@ -143,8 +146,8 @@ Since $h\ne0$, the symmetry belongs to $T$.
 \end{proof}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{main}]
-Over an extension $q=s^n$ with $s>2$ and $n\ge2$ we can use Frobenius.
-Here $s$ is a prime power and $B=(F^\times)^{s-1}$ is a proper subgroup
+For a prime power $s>2$ and $q=s^n$ with $n\ge2$, Frobenius gives
+a second construction. The group $B=(F^\times)^{s-1}$ is a proper subgroup
 of order $1+s+\cdots+s^{n-1}$. Take $a\in F^\times\setminus B$ and
 $c\in B\setminus\{1\}$. The permutation $x\mapsto ax^s$ has symmetry
 group $\F_s^\times$, since $w^s=w$ exactly on $\F_s$. For $t=1,c$
