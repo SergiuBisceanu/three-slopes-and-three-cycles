@@ -1,11 +1,11 @@
 # Three slopes and three-cycles
 
-- 2026-11-30 · [Two quadratic three-cycles over a finite field](two-quadratic-three-cycles.pdf) · [TeX](two-quadratic-three-cycles.tex)
-- 2026-11-30 · [Orthogonal cyclotomic orthomorphisms of large least index](orthogonal-cyclotomic-maps.pdf) · [TeX](orthogonal-cyclotomic-maps.tex)
-- 2026-11-30 · [Three slopes force cubic cosets in a finite-field functional equation](three-slopes.pdf) · [TeX](three-slopes.tex)
+[Sergiu Alexandru Bîsceanu](https://mathoverflow.net/users/470548/sergiu-alexandru-b%c3%aesceanu)
 
-Run `make papers` to build the PDFs and `make check` for the finite computations.
+- 2026-11-30 · [Two quadratic three-cycles over a finite field](two-quadratic-three-cycles.pdf) · [LaTeX](two-quadratic-three-cycles.tex)
+- 2026-11-30 · [Orthogonal cyclotomic orthomorphisms of large least index](orthogonal-cyclotomic-maps.pdf) · [LaTeX](orthogonal-cyclotomic-maps.tex)
+- 2026-11-30 · [Three slopes force cubic cosets in a finite-field functional equation](three-slopes.pdf) · [LaTeX](three-slopes.tex)
 
-[Lean proof of the Fear–Wanless conjecture](FearWanless/Classification.lean) · `lake exe cache get && lake build`
+[Lean proofs and scope](THEOREMS.md) · [Build instructions](THEOREMS.md#build-instructions) · [Checks](checks/)
 
 The Lean certificates are produced by LLMs.
